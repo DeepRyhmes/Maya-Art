@@ -412,7 +412,7 @@ function subscribe(){
  }else if(store()){watch('archives',query(c('merchant_postings'),where('merchantId','==',user.uid)));watch('transfers',query(c('transfers'),where('merchantId','==',user.uid)));watch('events',query(c('financial_events'),where('merchantId','==',user.uid)));}
 
 }
-$('loginForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;$('loginError').textContent='';try{await signInWithEmailAndPassword(auth,f.elements.email.value.trim(),f.elements.password.value);f.elements.password.value='';}catch(err){$('loginError').textContent='تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.';}finally{b.disabled=false;}};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;$('loginError').textContent='';try{await signInWithEmailAndPassword(auth,f.elements.email.value.trim(),f.elements.password.value);f.elements.password.value='';}catch(err){$('loginError').textContent='رمز الخطأ: '+err.code+'.';}finally{b.disabled=false;}};
 onAuthStateChanged(auth,async u=>{const token=++generation;unsubs.forEach(f=>f());unsubs=[];loaded.clear();close();for(const k of Object.keys(data))data[k]=['account','settings'].includes(k)?{}:[];user=u;alerts.reset(u?.uid);$('notificationBanner').hidden=true;profile=null;preview='';page='home';$('login').hidden=!!u;$('app').hidden=!u;if(!u)return;
  try{const p=(await call({action:'profile'})).data;if(token!==generation)return;profile=p;subscribe();render();}catch(e){if(token===generation){toast('تعذر التعرف على صلاحيات الحساب: '+e.message);await signOut(auth);}}
 });
