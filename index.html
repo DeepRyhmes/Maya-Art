@@ -364,7 +364,7 @@ import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,connectAut
 import {getFirestore,collection,doc,query,where,onSnapshot,connectFirestoreEmulator} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import * as firestoreSdk from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-const app=initializeApp({apiKey:'AIzaSyDdm4Yi6NUQby24qt6iU5R6h0bGKgkJ7Rs',authDomain:'maya-art.firebaseapp.com',projectId:'maya-art',storageBucket:'maya-art.firebasestorage.app',messagingSenderId:'184727070685',appId:'1:184727070685:web:21389b30042b5066487834'});
+const app=initializeApp({apiKey:'AIzaSyDdm4Yi6NUQby24qt6iU5R6hObGKgkJ7Rs',authDomain:'maya-art.firebaseapp.com',projectId:'maya-art',storageBucket:'maya-art.firebasestorage.app',messagingSenderId:'184727070685',appId:'1:184727070685:web:21389b30042b5066487834'});
 const auth=getAuth(app),db=getFirestore(app);
 // Emulator mode is explicit and works only on loopback hosts. Never enabled on the live site.
 if(['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('emulator')==='1'){
