@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<!-- saved from url=(0092)file:///C:/Users/nourj/Documents/Codex/2026-11-07/new-chat/outputs/maya-art-spark/index.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172c48"><title>Maya Art × Box It</title><style>:root{--navy:#172c48;--blue:#2796d2;--pink:#d85d86;--burgundy:#70243e;--bg:#f3f6fa;--text:#202b3c;--muted:#788397;--line:#e7ebf1;--accent:var(--blue)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,Tahoma,sans-serif;color:var(--text)}[hidden]{display:none!important}body.store{--accent:var(--pink)}button,input,select,textarea{font:inherit}button,.button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;background:#e9edf3;color:var(--navy);font-weight:700;text-decoration:none;display:inline-block;text-align:center}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #c98228;outline-offset:3px}input,select,textarea{width:100%;padding:11px;margin:6px 0 13px;border:1px solid #dce2eb;border-radius:10px;background:white;color:var(--text)}input[type=checkbox]{width:auto;margin-left:8px}textarea{min-height:85px}label{display:block;font-size:13px;font-weight:700}.primary{background:var(--accent);color:white}.danger{background:#ffe8e8;color:#a42e39}.full{width:100%}.small{font-size:12px;padding:8px 10px}header{position:sticky;top:0;background:var(--navy);color:white;padding:16px;z-index:5}.store header{background:var(--burgundy)}.head{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:400;margin-top:6px}main{max-width:1200px;margin:auto;padding:20px 14px 100px}h2{font-size:21px;margin:18px 0}h3{font-size:16px}.card{background:white;border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 2px 12px #172c4809}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid .card{margin:0}.number{font-size:25px;font-weight:800;margin-top:9px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions>*{flex:1;min-width:95px}#tabs,.filters{display:flex;gap:8px;overflow:auto;padding:8px 0}#tabs button,.filters button{white-space:nowrap;background:white;border-radius:25px;font-size:13px}.active{background:var(--navy)!important;color:white!important}.order-top{display:flex;gap:10px;justify-content:space-between}.badge{border-radius:20px;background:#e5f1ff;color:#276caf;padding:7px 10px;font-size:12px}.closed{background:#e1f5e9;color:#16865c}.deferred{background:#f1eaff;color:#7954ae}.order{border-right:4px solid var(--accent)}.notice{background:#fff6df;color:#805c20;padding:13px;border-radius:10px;font-size:13px;line-height:1.8}.empty{text-align:center;color:var(--muted);padding:30px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:8px;padding:10px;border-top:1px solid var(--line);z-index:5}.bottom button{flex:1;max-width:200px;font-size:12px}.overlay{position:fixed;inset:0;background:#10182799;z-index:10;display:flex;align-items:flex-end;justify-content:center}.modal{background:white;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center}.login{max-width:430px;margin:10vh auto;padding:15px}.login .card{padding:25px}#toast:not(:empty){position:fixed;bottom:85px;left:15px;right:15px;max-width:520px;margin:auto;padding:14px;background:var(--navy);color:white;border-radius:12px;z-index:20;text-align:center}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px}.table{overflow:auto}video{width:100%;max-height:300px}img.proof{max-width:100%;border-radius:10px}.line{border-top:1px solid var(--line);margin:14px 0}.error{color:#b32d3a}code{direction:ltr;unicode-bidi:embed;word-break:break-all}@media(min-width:750px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.overlay{align-items:center}.modal{border-radius:20px}}
+
+.notification-banner{position:fixed;top:18px;left:15px;right:15px;max-width:600px;margin:auto;background:#fff8df;color:#172c48;border:2px solid #2796d2;box-shadow:0 4px 24px #0003;z-index:25;line-height:1.7}
+</style></head>
+<body>
+ <div id="login" class="login"><form id="loginForm" class="card"><div class="brand">Maya Art × Box It<small>إدارة الطلبات والتوصيل</small></div><h2>تسجيل الدخول</h2><label>البريد الإلكتروني<input name="email" type="email" required="" autocomplete="username"></label><label>كلمة المرور<input name="password" type="password" required="" autocomplete="current-password"></label><button class="primary full">تسجيل الدخول</button><p id="loginError" role="alert"></p></form></div>
+ <div id="app" hidden=""><header><div class="head"><div class="brand" id="brand"></div><div class="actions"><button id="soundToggle" data-action="sound" aria-pressed="false">🔊 تفعيل الصوت</button><button data-action="logout">خروج</button></div></div><div id="mode"></div></header><main><nav id="tabs"></nav><div id="systemNotice"></div><section id="content"></section></main><nav id="bottom" class="bottom"></nav></div>
+ <button id="notificationBanner" data-action="dismissAlert" class="notification-banner" role="status" aria-live="polite" hidden=""></button><div id="modalHost"></div><div id="toast" role="status" aria-live="polite"></div>
+ <script type="module">
+/* Shared, side-effect-free business rules. All money is integer fils. */
+'use strict';
+const S=Object.freeze({NEW:'جديد',PROGRESS:'قيد التوصيل',DELIVERED:'تم التوصيل',DEFERRED:'مؤجل',CANCELLED:'ملغي',BLOCKED:'عالق'});
+const BLOCKED_REASONS=Object.freeze(['لا رد','مغلق','رقم خطأ']);
+function orderStatus(o){return ({'طلب جديد':S.NEW,'طلب استلام':S.NEW,'تم الاستلام':S.NEW,'تم الفرز':S.NEW,'تم التحميل':S.PROGRESS,'مسلمة بالكامل':S.DELIVERED,'مسلمة جزئياً':S.DELIVERED,'تعذر التسليم':S.BLOCKED,'تالف':S.BLOCKED,'مرتجع':S.CANCELLED})[o.status]||o.status;}
+function deliveryType(o){return o.status==='مسلمة جزئياً'?'partial':o.status==='مسلمة بالكامل'?'full':o.deliveryType||'full';}
+const R=Object.freeze({NEW:'طلب مرتجع جديد',WAITING:'بانتظار إسناد مندوب',ASSIGNED:'مسند للمندوب',PICKED:'تم الاستلام / في الطريق للمتجر',CONVERTED:'محول إلى شحنة',DONE:'تم التسليم للمتجر'});
+const CLOSED=[S.DELIVERED,S.CANCELLED,'مسلمة بالكامل','مسلمة جزئياً','مرتجع'];
+function check(ok,message){if(!ok)throw new Error(message);}
+function text(v,max=200,required=false){check(typeof v==='string','قيمة نصية غير صالحة');v=v.trim();check(v.length<=max&&(!required||v.length>0),'النص مطلوب أو أطول من المسموح');return v;}
+function fils(v){check((typeof v==='number'||typeof v==='string')&&String(v).trim()!==''&&/^\d+(\.\d{1,3})?$/.test(String(v)),'أدخل مبلغاً موجباً أو صفراً بثلاث منازل كحد أقصى');const n=Math.round(Number(v)*1000);check(Number.isSafeInteger(n)&&n<=1e12,'المبلغ خارج النطاق');return n;}
+function legacyMoney(v){const n=Number(v??0);check(Number.isFinite(n)&&Math.abs(n)<=1e9,'قيمة مالية قديمة غير صالحة؛ تحتاج مراجعة');return Math.round(n*1000);}
+function phone(v){let n=String(v??'').replace(/[\s()+-]/g,'');if(n.startsWith('00962'))n=n.slice(2);if(/^07[789]\d{7}$/.test(n))n='962'+n.slice(1);check(/^9627[789]\d{7}$/.test(n),'أدخل رقم هاتف أردني صحيح');return n;}
+function finance(o){
+ if(o.financeExcluded)return {collected:0,fees:0,merchant:0};
+ const fee=o.feeFils??legacyMoney(o.deliveryFee);
+ const price=o.priceFils??legacyMoney(o.price);
+ let collected=0,fees=0,merchant=0;
+ if(o.kind==='return'){
+  if([R.PICKED,R.DONE,R.CONVERTED].includes(o.status)){collected=o.collectionFils??legacyMoney(o.price);fees=fee;merchant=collected-fee;}
+ }else if(orderStatus(o)===S.DELIVERED){
+  collected=deliveryType(o)==='full'?price:(o.collectedFils??legacyMoney(o.collectedAmount??o.deliveredAmount));fees=fee;merchant=collected-fee;
+ }else if(o.refused===true){fees=fee;collected=o.feePaid===true?fee:0;merchant=o.feePaid===true?0:-fee;}
+ return {collected,fees,merchant};
+}
+function isArchivedOrder(o){return Boolean(o.archiveBatchId)&&o.archived!==false;}
+function delta(a,b){return {collected:b.collected-a.collected,fees:b.fees-a.fees,merchant:b.merchant-a.merchant};}
+function terminal(o){return o.kind==='return'?[R.DONE,R.CONVERTED].includes(o.status):CLOSED.includes(o.status);}
+function statusPatch(o,p,role){
+ const status=text(p.status,80,true);check(Object.values(S).includes(status),'حالة غير معروفة');check(role==='admin'||status!==S.NEW,'هذه الحالة للإدارة فقط');check(role==='admin'||(!terminal(o)&&!o.pendingReview),'الطلب مغلق أو بانتظار مراجعة الإدارة');
+ const note=text(p.note??'',1500);if([S.DEFERRED,S.CANCELLED].includes(status))check(note.length>0,'سبب التحديث مطلوب');
+ const blockedReason=status===S.BLOCKED?text(p.blockedReason??'',60,true):'';if(status===S.BLOCKED)check(BLOCKED_REASONS.includes(blockedReason),'اختر سبب التعليق');
+ const type=status===S.DELIVERED?text(p.deliveryType??'full',20,true):'';if(status===S.DELIVERED)check(['full','partial'].includes(type),'نوع التسليم غير صالح');
+ const price=o.priceFils??legacyMoney(o.price);let collected=0;if(status===S.DELIVERED&&type==='full')collected=price;
+ if(status===S.DELIVERED&&type==='partial'){check(price>0,'الطلب الصفري يُسلّم بالكامل');collected=fils(p.collected);check(collected<price,'التحصيل الجزئي يجب أن يكون أقل من قيمة الطرد');}
+ const refused=p.refused===true;check(!refused||status===S.CANCELLED,'رسوم الرفض متاحة عند الإلغاء بسبب الرفض فقط');
+ return {status,deliveryType:type,blockedReason,collectedFils:collected,collectedAmount:collected/1000,deliveredAmount:collected/1000,note,refused,feePaid:refused&&p.feePaid===true,pendingReview:false};
+}
+function allocation(items,amount){
+ check(Number.isSafeInteger(amount)&&amount>0,'مبلغ التسوية غير صالح');
+ const ids=new Set();let available=0;
+ for(const x of items){check(!ids.has(x.id),'طلب مكرر في التسوية');ids.add(x.id);check(Number.isSafeInteger(x.due)&&x.due>=0,'رصيد الطلب غير صالح');available+=x.due;}
+ check(amount<=available,'المبلغ أكبر من مستحقات الطلبات المختارة');let left=amount;
+ return items.map(x=>{const n=Math.min(left,x.due);left-=n;return {id:x.id,amount:n};}).filter(x=>x.amount>0);
+}
+const D={isArchivedOrder,S,R,CLOSED,BLOCKED_REASONS,orderStatus,deliveryType,check,text,fils,legacyMoney,phone,finance,delta,terminal,statusPatch,allocation};
+
+// In-app alerts only: no Push, OS notifications or paid service.
+function createAlerts({storage,makeAudio=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),visible=()=>globalThis.document.visibilityState==='visible',show=()=>{},changed=()=>{},now=()=>Date.now()}={}){
+ try{storage??=globalThis.localStorage;}catch{}
+ let uid='',seen=null,context=null,wanted=false,ready=false,lastSound=-Infinity;
+ const key=()=>`randis-notification-sound:${uid}`;
+ const state=()=>({wanted,ready});
+ function reset(nextUid){uid=nextUid||'';seen=null;ready=false;lastSound=-Infinity;wanted=false;try{wanted=!!uid&&storage.getItem(key())==='on';}catch{}changed(state());}
+ async function enable({testSound=false}={}){if(!uid)return false;const enablingUid=uid;try{context??=makeAudio();await context.resume();if(uid!==enablingUid)return false;if(context.state!=='running')throw Error('Audio suspended');wanted=true;ready=true;try{storage.setItem(key(),'on');}catch{}changed(state());if(testSound)chime();return true;}catch{ready=false;changed(state());return false;}}
+ function mute(){wanted=false;ready=false;try{storage.setItem(key(),'off');}catch{}changed(state());}
+ function chime(){if(!wanted||!ready||!visible()||now()-lastSound<1500)return;try{if(context?.state!=='running'){ready=false;changed(state());return;}const oscillator=context.createOscillator(),gain=context.createGain(),t=context.currentTime;oscillator.type='sine';oscillator.frequency.setValueAtTime(880,t);oscillator.frequency.setValueAtTime(1100,t+.14);gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.16,t+.025);gain.gain.exponentialRampToValueAtTime(.001,t+.48);oscillator.connect(gain);gain.connect(context.destination);oscillator.start(t);oscillator.stop(t+.49);lastSound=now();}catch{ready=false;changed(state());}}
+ function ingest(records,metadata={}){
+  if(!uid||metadata.fromCache||metadata.hasPendingWrites)return;
+  const own=records.filter(n=>n.recipientUid===uid);
+  if(seen===null){seen=new Set(own.map(n=>n.id));return;}
+  const fresh=own.filter(n=>!seen.has(n.id)&&!n.read);own.forEach(n=>seen.add(n.id));
+  if(!fresh.length)return;show(fresh);chime();
+ }
+ return {reset,enable,mute,ingest,state};
+}
+
+function searchText(value){
+ return String(value??'').normalize('NFKC').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').trim().toLowerCase();
+}
+function matchesOrder(order,term){
+ const needle=searchText(term);if(!needle)return true;
+ const barcodeNeedle=needle.replace(/^\*|\*$/g,'').replace(/\s+/g,'');
+ const identifiers=[order.trackingId,order.barcode,order.barcodeValue,order.trackingNumber,order.id];
+ if(identifiers.some(v=>{const value=searchText(v);return value.includes(needle)||(barcodeNeedle&&value.replace(/\s+/g,'').includes(barcodeNeedle));}))return true;
+ return [order.customer,order.phone,order.area].some(v=>searchText(v).includes(needle));
+}
+
+// Firestore Web transactions. Every mutation reads and increments a shared clock.
+// Query documents are re-read inside the transaction; clock conflicts retry the query.
+function clientDatabase(sdk,firestore,getUid){
+ const ref=(name,id)=>{const native=sdk.doc(sdk.collection(firestore,name),id);return wrapRef(native);};
+ const wrapRef=native=>({native,key:native.path,id:native.id,parent:{id:native.parent.id},get:async()=>snap(await sdk.getDocFromServer(native)),set:async(data,options)=>sdk.setDoc(native,data,options)});
+ const snap=native=>({id:native.id,ref:wrapRef(native.ref),exists:native.exists(),data:()=>native.data()});
+ function collection(name,filters=[],max=null){
+  let native=sdk.collection(firestore,name);if(filters.length||max)native=sdk.query(native,...filters.map(([k,op,v])=>sdk.where(k,op,v)),...(max?[sdk.limit(max)]:[]));
+  const get=async()=>{const s=await sdk.getDocsFromServer(native);return {docs:s.docs.map(snap),size:s.size};};
+  return {native,name,doc:id=>id?ref(name,id):wrapRef(sdk.doc(sdk.collection(firestore,name))),where:(k,op,v)=>collection(name,[...filters,[k,op,v]],max),limit:n=>collection(name,filters,n),get,count:()=>({get:async()=>{const s=await get();return {data:()=>({count:s.size})};}})};
+ }
+ return {collection,runTransaction:fn=>sdk.runTransaction(firestore,async raw=>{
+  const clockRef=ref('settings','current'),clockNative=await raw.get(clockRef.native),clock=clockNative.data()||{};
+  const writes=new Map();
+  function queue(kind,r,values,options){const old=writes.get(r.key);writes.set(r.key,{kind:old?.kind==='create'?'create':kind,ref:r,values:{...(old?.values||{}),...values},options});}
+  const tx={
+   get:async r=>{
+    if(r.key===clockRef.key)return snap(clockNative);
+    if(r.key)return snap(await raw.get(r.native));
+    const outside=await sdk.getDocsFromServer(r.native),docs=[];
+    for(const item of outside.docs){const inside=await raw.get(item.ref);if(inside.exists())docs.push(snap(inside));}
+    return {docs,size:docs.length};
+   },
+   create:(r,v)=>queue('create',r,v),update:(r,v)=>queue('update',r,v),set:(r,v,o)=>queue('set',r,v,o),
+   link:(id,fields)=>{for(const w of writes.values())if(w.ref.id===id&&['orders','returns','expenses','transfers','complaints'].includes(w.ref.parent.id))Object.assign(w.values,fields);}
+   ,source:id=>[...writes.values()].find(w=>w.ref.id===id&&['orders','returns','expenses','transfers','complaints','drivers','archives'].includes(w.ref.parent.id))?.ref.parent.id||'unknown'
+  };
+  const result=await fn(tx);
+  // No aggregate balances are writable by the browser. Totals come from immutable events.
+  const clockWrite=writes.get(clockRef.key);writes.delete(clockRef.key);
+  for(const w of writes.values()){
+   if(w.ref.parent.id==='merchant_accounts')continue;
+   if(w.kind==='update')raw.update(w.ref.native,w.values);
+   else if(w.options?.merge)raw.set(w.ref.native,w.values,{merge:true});
+   else raw.set(w.ref.native,w.values);
+  }
+  const combined={...clock,...clockWrite?.values};
+  raw.set(clockRef.native,{schemaReady:combined.schemaReady===true,schemaVersion:2,revision:(clock.revision||0)+1,updatedAt:sdk.serverTimestamp(),actorUid:getUid()},{merge:false});
+  return result;
+ },{maxAttempts:5})};
+}
+
+function createApi({sdk,firestore,auth}){
+const ADMIN='BdDhBX7bJ9RlfU9795yBwNeG7qf1',MERCHANT='DfM6jfV3H0Wa2bCK4Il1241NorL2';
+const db=clientDatabase(sdk,firestore,()=>auth.currentUser?.uid);
+class HttpsError extends Error{constructor(code,message){super(message);this.code=code;}}
+const stamp=()=>sdk.serverTimestamp();
+const ref=(c,id)=>db.collection(c).doc(id);
+const cleanId=v=>{D.check(typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v),'معرّف غير صالح');return v;};
+const newBarcode=v=>{D.check(/^[A-Z0-9_-]{1,120}$/.test(v),'الباركود الجديد يجب أن يحتوي حروفاً إنجليزية أو أرقاماً أو - أو _');return v;};
+// Preserve old identifiers verbatim. Unsafe document IDs get a separate deterministic index key.
+const hash=async v=>{if(/^[A-Z0-9_-]{1,120}$/.test(v))return v;const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return '~'+Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');};
+const moneyKeys=['collected','fees','merchant','expense','settled'];
+const zero=()=>Object.fromEntries(moneyKeys.map(k=>[k,0]));
+const add=(a,b)=>Object.fromEntries(moneyKeys.map(k=>[k,(a?.[k]||0)+(b?.[k]||0)]));
+async function actor(uid,email){
+ if(uid===ADMIN)return {uid,role:'admin'};
+ if(uid===MERCHANT)return {uid,role:'store',merchantId:MERCHANT};
+ const d=await ref('drivers',uid).get();D.check(d.exists&&d.data().active===true,'الحساب غير مفعّل');return {uid,role:'driver',driver:d.data()};
+}
+function admin(a){D.check(a.role==='admin','هذا الإجراء للإدارة فقط');}
+function own(a,o){D.check(a.role==='admin'||(a.role==='store'&&o.merchantId===a.uid)||(a.role==='driver'&&o.driverUid===a.uid),'غير مصرح لهذا السجل');}
+function notify(tx,a,o,entityId,title){
+ const recipients=new Set([ADMIN,o.merchantId,o.driverUid].filter(Boolean));
+ for(const uid of recipients)tx.create(db.collection('notifications').doc(),{recipientUid:uid,title,message:title,entityId,entityType:o.entityType||(o.kind==='return'?'returns':'orders'),read:false,createdAt:stamp()});
+}
+function audit(tx,a,action,id,before,after){const r=db.collection('accounting_history').doc();tx.create(r,{actorUid:a.uid,role:a.role,action,entityId:id,sourceCollection:tx.source(id),before:before||null,after:after||null,createdAt:stamp()});tx.link(id,{lastAuditId:r.id});}
+function history(tx,a,o,id,action,note=''){const r=db.collection('order_events').doc();tx.create(r,{orderId:id,merchantId:o.merchantId,driverUid:o.driverUid||null,action,status:o.status,note,actorUid:a.uid,createdAt:stamp()});tx.link(id,{lastHistoryId:r.id});}
+function ledger(tx,a,id,change,merchantId,extra={}){const r=db.collection('financial_events').doc();tx.create(r,{entityId:id,sourceCollection:extra.sourceCollection||(String(extra.type||'').startsWith('return_')?'returns':'orders'),merchantId,actorUid:a.uid,createdAt:stamp(),postingId:null,...zero(),...change,...extra});tx.link(id,{lastFinancialEventId:r.id});}
+function patchTotals(){/* Derived from financial_events; no balance writes. */}
+async function accountTotal(tx){const events=await tx.get(db.collection('financial_events').where('merchantId','==',MERCHANT));let total=zero();for(const e of events.docs)total=add(total,e.data());return total;}
+async function getRecord(tx,c,id){const snap=await tx.get(ref(c,cleanId(id)));D.check(snap.exists,'السجل غير موجود');return {ref:snap.ref,id:snap.id,data:snap.data()};}
+function orderFields(p){
+ const priceFils=D.fils(p.price),feeFils=D.fils(p.fee??2);
+ const governorate=D.text(p.governorate,40,true);
+ D.check(['عمان','الزرقاء','إربد','البلقاء','مادبا','الطفيلة','معان','العقبة','المفرق','جرش','عجلون','الكرك'].includes(governorate),'المحافظة غير صالحة');
+ return {customer:D.text(p.customer,150,true),phone:D.phone(p.phone),area:D.text(p.area,300,true),governorate,priceFils,feeFils,price:priceFils/1000,deliveryFee:feeFils/1000,netMerchant:(priceFils-feeFils)/1000,notes:D.text(p.notes??'',2000),isUrgent:p.isUrgent===true};
+}
+// Spark client service. Authorization and driver financial invariants are enforced by firestore.rules.
+const api=async request=>{
+ if(!request.auth)throw new HttpsError('unauthenticated','سجّل الدخول أولاً');
+ try{
+
+ const a=await actor(request.auth.uid,request.auth.token.email),p=request.data?.payload??{},action=request.data?.action;
+ if(action==='profile')return {uid:a.uid,role:a.role,merchantId:a.role==='driver'?null:MERCHANT};
+ if(action==='migrationPreview'){admin(a);const counts={};for(const c of ['orders','returns','expenses','transfers'])counts[c]=(await db.collection(c).count().get()).data().count;const barcodes=new Map(),duplicates=[];const orders=await db.collection('orders').get();for(const o of orders.docs){const barcode=String(o.data().trackingId||o.data().barcode||'').trim().toUpperCase();if(!barcode)continue;if(barcodes.has(barcode))duplicates.push({barcode,ids:[barcodes.get(barcode),o.id]});else barcodes.set(barcode,o.id);}return {...counts,duplicates};}
+ if(action==='migrate'){admin(a);return await migrate(a);}
+ let authDriver=null;
+ if(action==='saveDriver'){admin(a);authDriver={uid:cleanId(p.uid),email:D.text(p.email,200,true),disabled:false};D.check(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authDriver.email),'البريد غير صالح');D.check(authDriver.uid!==ADMIN&&authDriver.uid!==MERCHANT&&!authDriver.disabled,'حساب غير صالح للسائق');}
+ const requestId=cleanId(request.data?.requestId);D.check(requestId.length>=16,'معرّف العملية قصير');
+ const receipt=ref('operation_requests',a.uid+'_'+requestId);
+ return await db.runTransaction(async tx=>{
+  const receiptSnap=await tx.get(receipt);if(receiptSnap.exists)return receiptSnap.data().result;
+  if(a.role==='driver'){const driverSnap=await tx.get(ref('drivers',a.uid));D.check(driverSnap.exists&&driverSnap.data().active===true,'حساب السائق غير مفعّل');}
+  const currentSnap=await tx.get(ref('settings','current'));const current=currentSnap.data()||{};
+  D.check(current.schemaReady===true,'يلزم تجهيز البيانات القديمة من صفحة الإدارة أولاً');
+  const acc=action==='settle'?await accountTotal(tx):zero();
+  let result={ok:true};
+  const done=()=>{tx.create(receipt,{action,actorUid:a.uid,createdAt:stamp(),result});return result;};
+  if(action==='createOrder'){
+   D.check(a.role!=='driver','السائق لا ينشئ طلبات');
+   const fields=orderFields(p),barcode=D.text(p.barcode??'',120),id=db.collection('orders').doc().id;
+   const trackingId=newBarcode((barcode||'BX-'+id).toUpperCase());const bRef=ref('barcodes',await hash(trackingId.toUpperCase()));const b=await tx.get(bRef);D.check(!b.exists,'الباركود مستخدم');
+   const data={...fields,schemaVersion:2,kind:'order',merchantId:MERCHANT,trackingId,createdBy:a.uid,createdAt:stamp(),updatedAt:stamp(),status:D.S.NEW,collectedFils:0,collectedAmount:0,settledFils:0,archived:false};
+   tx.create(ref('orders',id),data);tx.create(bRef,{orderId:id,trackingId});audit(tx,a,action,id,null,fields);history(tx,a,data,id,action,'إنشاء الشحنة');notify(tx,a,data,id,'تم إنشاء شحنة');result.id=id;return done();
+  }
+  if(['status','editOrder','restore'].includes(action)){
+   const o=await getRecord(tx,'orders',p.id);own(a,o.data);let changes;
+   if(action==='status'){
+    D.check(a.role!=='store','المتجر لا يغيّر نتائج التسليم');changes=D.statusPatch(o.data,p,a.role);changes.archived=D.isArchivedOrder(o.data)&&D.terminal({...o.data,...changes});
+    if(!o.data.collectedAt&&changes.status===D.S.DELIVERED)changes.collectedAt=stamp();
+   }else if(action==='editOrder'){
+    D.check(a.role==='admin'||(a.role==='store'&&!D.terminal(o.data)&&!o.data.archiveBatchId&&!o.data.refused&&!o.data.pendingReview),'الطلب مغلق أو غير مصرح');
+    changes=orderFields(p);if(D.orderStatus(o.data)===D.S.DELIVERED&&D.deliveryType(o.data)==='partial')D.check((o.data.collectedFils??0)<changes.priceFils,'قيمة الطرد الجديدة لا تتوافق مع التحصيل الجزئي');
+    if(o.data.financeExcluded)D.check(changes.priceFils===0&&changes.feeFils===0,'الشحنة المرتبطة بالمرتجع صفرية؛ أنشئ شحنة مستقلة لتحصيل جديد');
+    if(D.orderStatus(o.data)===D.S.DELIVERED&&D.deliveryType(o.data)==='full'){changes.collectedFils=changes.priceFils;changes.collectedAmount=changes.priceFils/1000;changes.deliveredAmount=changes.priceFils/1000;}
+   }else{
+    admin(a);D.check(D.terminal(o.data)||o.data.archived,'الطلب نشط بالفعل');changes={status:D.S.NEW,archived:false,pendingReview:false,collectedFils:0,collectedAmount:0,deliveredAmount:0,refused:false,feePaid:false,restorationReason:D.text(p.reason,1500,true)};
+   }
+   const after={...o.data,...changes};const change=D.delta(D.finance(o.data),D.finance(after));
+   // Settled historical money is never erased: subsequent edits produce a signed adjustment.
+   tx.update(o.ref,{...changes,updatedAt:stamp()});ledger(tx,a,o.id,change,MERCHANT,{type:action});patchTotals(tx,acc,current,change);audit(tx,a,action,o.id,o.data,changes);history(tx,a,after,o.id,action,changes.note||changes.restorationReason||'تعديل بيانات الشحنة');notify(tx,a,after,o.id,'تحديث الشحنة: '+after.status);return done();
+  }
+  if(action==='saveDriver'){
+   admin(a);const id=authDriver.uid;const before=await tx.get(ref('drivers',id));const data={uid:id,email:authDriver.email||'',name:D.text(p.name,150,true),phone:D.phone(p.phone),vehicle:D.text(p.vehicle??'',150),active:p.active===true,updatedAt:stamp()};
+   tx.set(ref('drivers',id),data,{merge:true});audit(tx,a,action,id,before.data(),data);return done();
+  }
+  if(action==='assign'){
+   admin(a);D.check(Array.isArray(p.ids)&&p.ids.length>0&&p.ids.length<=80,'اختر من 1 إلى 80 شحنة');const ids=[...new Set(p.ids.map(cleanId))];const driver=await getRecord(tx,'drivers',p.driverUid);D.check(driver.data.active===true,'السائق غير مفعّل');
+   const list=[];for(const id of ids){const o=await getRecord(tx,'orders',id);D.check(!D.terminal(o.data),'لا يمكن إسناد طلب مغلق');list.push(o);}
+   for(const o of list){const changes={driverUid:driver.id,driverId:driver.id,driverEmail:driver.data.email,driverName:driver.data.name,status:D.S.PROGRESS,assignedAt:stamp(),updatedAt:stamp()};tx.update(o.ref,changes);audit(tx,a,action,o.id,o.data,changes);history(tx,a,{...o.data,...changes},o.id,action,'إسناد إلى '+driver.data.name);notify(tx,a,{...o.data,...changes},o.id,'تم إسناد الشحنة');}return done();
+  }
+  if(action==='expense'){
+   admin(a);const amountFils=D.fils(p.amount);D.check(amountFils>0,'أدخل مبلغاً أكبر من صفر');const id=db.collection('expenses').doc().id;const data={title:D.text(p.title,200,true),category:D.text(p.category??'تشغيل',100),amountFils,amount:amountFils/1000,createdAt:stamp(),createdBy:a.uid};
+   tx.create(ref('expenses',id),{...data,schemaVersion:2});ledger(tx,a,id,{expense:amountFils},'_boxit',{type:'expense',title:data.title});patchTotals(tx,acc,current,{expense:amountFils});audit(tx,a,action,id,null,data);return done();
+  }
+  if(action==='merchantExpense'){
+   admin(a);D.check(p.confirmed===true,'أكد أن المبلغ دُفع فعلياً عن المتجر');const amountFils=D.fils(p.amount);D.check(amountFils>0,'أدخل مبلغاً أكبر من صفر');const id=db.collection('expenses').doc().id;const data={schemaVersion:2,kind:'merchant_purchase',merchantId:MERCHANT,title:D.text(p.title,200,true),vendor:D.text(p.vendor,200,true),notes:D.text(p.notes??'',1500),amountFils,amount:amountFils/1000,createdAt:stamp(),createdBy:a.uid};
+   tx.create(ref('expenses',id),data);ledger(tx,a,id,{merchant:-amountFils},MERCHANT,{type:'merchant_expense',title:data.title,vendor:data.vendor,notes:data.notes,amountFils,sourceCollection:'expenses'});audit(tx,a,action,id,null,data);return done();
+  }
+  if(action==='settle'){
+   admin(a);D.check(p.confirmed===true,'أكد تنفيذ تحويل CliQ الفعلي');const amount=D.fils(p.amount);D.check(amount>0,'المبلغ مطلوب');const reference=D.text(p.reference,150,true),date=D.text(p.date,40,true);D.check(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date,'تاريخ التحويل غير صالح');
+   D.check(amount<=(acc.merchant||0)-(acc.settled||0),'المبلغ يتجاوز الرصيد المستحق الكلي');
+   const legacy=await tx.get(db.collection('transfers').where('legacyReviewRequired','==',true));D.check(legacy.docs.every(s=>s.data().reviewed===true),'راجع جميع التحويلات القديمة قبل إنشاء تسوية جديدة');
+   D.check(Array.isArray(p.ids)&&p.ids.length>0&&p.ids.length<=100,'اختر حتى 100 طلب للتسوية');const list=[];
+   for(const key of p.ids){const [c,id]=String(key).split(':');D.check(['orders','returns'].includes(c),'نوع سجل غير صالح');const o=await getRecord(tx,c,id);D.check(o.data.merchantId===MERCHANT,'متجر غير صالح');list.push({...o,key});}
+   const parts=D.allocation(list.map(o=>({id:o.key,due:Math.max(0,D.finance(o.data).merchant-(o.data.settledFils||0))})),amount);
+   const referenceRef=ref('settlement_references',await hash(reference.toUpperCase()));D.check(!(await tx.get(referenceRef)).exists,'مرجع CliQ مسجل سابقاً');
+   const id=db.collection('transfers').doc().id;
+   for(const part of parts){const o=list.find(x=>x.key===part.id);tx.update(o.ref,{settledFils:(o.data.settledFils||0)+part.amount,updatedAt:stamp()});}
+   const data={schemaVersion:2,type:'settlement',method:'CliQ',merchantId:MERCHANT,amountFils:amount,amount:amount/1000,reference,transferDate:date,allocations:parts,confirmed:true,createdAt:stamp(),createdBy:a.uid};
+   tx.create(ref('transfers',id),data);tx.create(referenceRef,{transferId:id});ledger(tx,a,id,{settled:amount},MERCHANT,{type:'settlement',reference});patchTotals(tx,acc,current,{settled:amount});audit(tx,a,action,id,null,data);notify(tx,a,{merchantId:MERCHANT,entityType:'transfers'},id,'تم تسجيل تسوية CliQ');return done();
+  }
+  if(action==='post'){
+   admin(a);
+   const eventSnap=await tx.get(db.collection('financial_events').where('postingId','==',null).limit(151));
+   const orderSnap=await tx.get(db.collection('orders').where('status','in',D.CLOSED));
+   const returnSnap=await tx.get(db.collection('returns').where('status','in',[D.R.DONE,D.R.CONVERTED]));
+   const closed=[...orderSnap.docs.filter(s=>!D.isArchivedOrder(s.data())),...returnSnap.docs.filter(s=>!s.data().archiveBatchId)];
+   D.check(eventSnap.size>0||closed.length>0,'لا توجد حركات أو طلبات جديدة للترحيل');
+   D.check(eventSnap.size<=150&&closed.length<=150,'الفترة أكبر من حد المعاملة الحالية؛ لم يتم تغيير بيانات. يلزم توسيع الترحيل قبل المتابعة');
+   let totals=zero();for(const s of eventSnap.docs)totals=add(totals,s.data());
+   D.check(closed.length>0||eventSnap.docs.some(s=>moneyKeys.some(k=>Number(s.data()[k]||0)!==0)),'لا توجد طلبات منتهية أو حركات مالية فعلية للترحيل');
+   const id=db.collection('archives').doc().id;const data={type:'period_posting',createdAt:stamp(),createdBy:a.uid,createdByEmail:request.auth.token.email||'',merchantId:MERCHANT,eventIds:eventSnap.docs.map(s=>s.id),orderIds:closed.filter(s=>s.ref.parent.id==='orders').map(s=>s.id),returnIds:closed.filter(s=>s.ref.parent.id==='returns').map(s=>s.id),orderCount:closed.length,...totals,collectedAmount:totals.collected/1000,deliveryFees:totals.fees/1000,merchantNet:totals.merchant/1000,expenses:totals.expense/1000};
+   tx.create(ref('archives',id),data);
+   tx.create(ref('merchant_postings',id),{type:'period_posting',merchantId:MERCHANT,createdAt:stamp(),orderCount:closed.length,orderIds:data.orderIds,returnIds:data.returnIds,collected:totals.collected,fees:totals.fees,merchant:totals.merchant,settled:totals.settled,createdBy:a.uid});
+   for(const s of eventSnap.docs)tx.update(s.ref,{postingId:id,postedAt:stamp()});
+   for(const s of closed)tx.update(s.ref,{archived:true,archiveBatchId:id,archivedAt:stamp(),archivedBy:a.uid});
+   tx.set(ref('settings','current'),{period:zero(),revision:(current.revision||0)+1,lastPostingId:id,updatedAt:stamp()},{merge:true});audit(tx,a,action,id,null,data);result.id=id;return done();
+  }
+  if(action==='createReturn'){
+   D.check(a.role!=='driver','غير مصرح');let source=null;if(p.sourceOrderId){source=await getRecord(tx,'orders',p.sourceOrderId);own(a,source.data);D.check(D.orderStatus(source.data)===D.S.DELIVERED,'يمكن إنشاء مرتجع من شحنة تم تسليمها فقط');}const id=db.collection('returns').doc().id;const collectionFils=D.fils(p.amount??0),feeFils=D.fils(p.fee??2);const data={kind:'return',customer:D.text(p.customer,150,true),phone:D.phone(p.phone),area:D.text(p.area,300,true),details:D.text(p.details,2000,true),notes:D.text(p.notes??'',1500),collectionFils,feeFils,price:collectionFils/1000,deliveryFee:feeFils/1000,merchantId:MERCHANT,status:D.R.NEW,createdBy:a.uid,createdAt:stamp(),updatedAt:stamp(),settledFils:0,...(source?{sourceOrderId:source.id,sourceTrackingId:source.data.trackingId||source.id,...(source.data.archiveBatchId?{sourceArchiveBatchId:source.data.archiveBatchId}:{})}: {})};
+   tx.create(ref('returns',id),{...data,schemaVersion:2});audit(tx,a,action,id,null,data);notify(tx,a,data,id,'طلب مرتجع جديد');result.id=id;return done();
+  }
+  if(action==='returnAction'){
+   const o=await getRecord(tx,'returns',p.id);own(a,o.data);D.check(a.role!=='store'||p.operation==='complete','إدارة المرتجع غير متاحة لهذا الحساب');let changes={};let createdOrder=null;
+   if(p.operation==='assign'){
+    admin(a);D.check([D.R.NEW,D.R.WAITING,D.R.ASSIGNED].includes(o.data.status),'تم استلام المرتجع بالفعل');const d=await getRecord(tx,'drivers',p.driverUid);D.check(d.data.active,'السائق غير مفعّل');changes={driverUid:d.id,driverName:d.data.name,status:D.R.ASSIGNED};
+   }else if(p.operation==='pickup'){
+    D.check(o.data.status===D.R.ASSIGNED,'المرتجع ليس مسنداً للاستلام');changes={status:D.R.PICKED,pickedAt:stamp()};
+   }else if(p.operation==='edit'){
+    admin(a);changes={collectionFils:D.fils(p.amount),feeFils:D.fils(p.fee),editReason:D.text(p.reason,1500,true)};
+   }else if(p.operation==='complete'){
+    D.check(a.role==='admin'||a.role==='store','غير مصرح بتأكيد التسليم للمتجر');D.check(o.data.status===D.R.PICKED,'يجب تأكيد الاستلام أولاً');changes={status:D.R.DONE,completedAt:stamp(),...(a.role==='store'?{receivedByStoreUid:a.uid}:{})};
+   }else if(p.operation==='convert'){
+    admin(a);D.check([D.R.PICKED,D.R.DONE].includes(o.data.status)&&!o.data.convertedOrderId,'المرتجع غير قابل للتحويل أو محول مسبقاً');const id=db.collection('orders').doc().id;
+    const fields=orderFields(p);const barcode=newBarcode((D.text(p.barcode??'',120)||'BX-'+id).toUpperCase());const bRef=ref('barcodes',await hash(barcode.toUpperCase()));D.check(!(await tx.get(bRef)).exists,'الباركود مستخدم');
+    // A conversion starts a fresh, ordinary shipment: all customer and financial fields are entered anew.
+    // The shipment is linked for traceability but is not finance-excluded or copied from the return.
+    createdOrder={id,data:{...fields,schemaVersion:2,kind:'order',sourceReturnId:o.id,trackingId:barcode,merchantId:MERCHANT,status:D.S.NEW,createdAt:stamp(),updatedAt:stamp(),createdBy:a.uid,collectedFils:0,collectedAmount:0,settledFils:0,archived:false},bRef};changes={status:D.R.CONVERTED,convertedOrderId:id,convertedAt:stamp()};
+   }else D.check(false,'إجراء مرتجع غير معروف');
+   const after={...o.data,...changes};const change=D.delta(D.finance(o.data),D.finance(after));
+   tx.update(o.ref,{...changes,updatedAt:stamp()});if(createdOrder){tx.create(ref('orders',createdOrder.id),createdOrder.data);tx.create(createdOrder.bRef,{orderId:createdOrder.id,trackingId:createdOrder.data.trackingId});audit(tx,a,'convertReturn',createdOrder.id,null,createdOrder.data);history(tx,a,createdOrder.data,createdOrder.id,'convertReturn','شحنة جديدة ببيانات مستقلة من المرتجع '+o.id);notify(tx,a,createdOrder.data,createdOrder.id,'تم إنشاء شحنة جديدة من مرتجع');}
+   ledger(tx,a,o.id,change,MERCHANT,{type:'return_'+p.operation});patchTotals(tx,acc,current,change);audit(tx,a,'return_'+p.operation,o.id,o.data,changes);notify(tx,a,after,o.id,'تحديث المرتجع: '+after.status);return done();
+  }
+  if(action==='complaint'){
+   const o=await getRecord(tx,'orders',p.orderId);own(a,o.data);const id=db.collection('complaints').doc().id;const data={orderId:o.id,merchantId:o.data.merchantId,driverUid:o.data.driverUid||null,category:D.text(p.category,150,true),description:D.text(p.description,3000,true),status:'مفتوحة',createdAt:stamp(),createdBy:a.uid};tx.create(ref('complaints',id),data);audit(tx,a,action,id,null,data);return done();
+  }
+  if(action==='resolveComplaint'){
+   admin(a);const c=await getRecord(tx,'complaints',p.id);const changes={status:D.text(p.status,100,true),resolution:D.text(p.resolution,3000,true),assignedAdmin:a.uid,closedAt:p.status==='مغلقة'?stamp():null};tx.update(c.ref,changes);audit(tx,a,action,c.id,c.data,changes);return done();
+  }
+  if(action==='readNotification'){
+   const n=await getRecord(tx,'notifications',p.id);D.check(n.data.recipientUid===a.uid,'غير مصرح');tx.update(n.ref,{read:true,readAt:stamp()});return done();
+  }
+  if(action==='attachProof'){
+   const o=await getRecord(tx,'orders',p.id);own(a,o.data);D.check(a.role!=='store','غير مصرح');
+   const image=D.text(p.image,140000,true);D.check(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image),'صورة غير صالحة');
+   const proof=db.collection('proof_images').doc();tx.create(proof,{orderId:o.id,merchantId:MERCHANT,driverUid:o.data.driverUid||null,actorUid:a.uid,image,createdAt:stamp()});
+   tx.update(o.ref,{proofId:proof.id,updatedAt:stamp()});audit(tx,a,action,o.id,o.data,{proofId:proof.id});return done();
+  }
+  if(action==='reviewLegacyTransfer'){
+   admin(a);const t=await getRecord(tx,'transfers',p.id);D.check(t.data.legacyReviewRequired===true&&!t.data.reviewed,'هذا السجل ليس بانتظار المراجعة');const confirmed=p.confirmed===true;const reason=D.text(p.reason,2000,true);const amount=t.data.amountFils??D.legacyMoney(t.data.amount);const change={settled:confirmed?amount:0};
+   let parts=[],list=[];
+   if(confirmed){
+    D.check(Array.isArray(p.ids)&&p.ids.length>0&&p.ids.length<=100,'حدد الطلبات التي يغطيها التحويل القديم');
+    for(const key of p.ids){const [c,id]=String(key).split(':');D.check(['orders','returns'].includes(c),'نوع سجل غير صالح');const o=await getRecord(tx,c,id);list.push({...o,key});}
+    parts=D.allocation(list.map(o=>({id:o.key,due:Math.max(0,D.finance(o.data).merchant-(o.data.settledFils||0))})),amount);
+   }
+   for(const part of parts){const o=list.find(o=>o.key===part.id);tx.update(o.ref,{settledFils:(o.data.settledFils||0)+part.amount});}
+   tx.update(t.ref,{reviewed:true,confirmed,allocations:parts,reviewReason:reason,reviewedAt:stamp(),merchantId:MERCHANT,amountFils:amount});ledger(tx,a,t.id,change,MERCHANT,{type:'legacy_transfer_review'});patchTotals(tx,acc,current,change);audit(tx,a,action,t.id,t.data,{confirmed,reason,allocations:parts});return done();
+  }
+  D.check(false,'إجراء غير معروف');
+ });
+ }catch(e){if(e instanceof HttpsError)throw e;console.error('API error',e);throw new HttpsError('failed-precondition',e.message||'تعذر تنفيذ العملية');}
+};
+
+// Additive, resumable migration. Never changes old amounts, dates, statuses or posted history.
+async function migrate(a){
+ const cols=['orders','returns','expenses','transfers'];let converted=0;
+ for(const c of cols){const all=await db.collection(c).get();
+  for(const snap of all.docs){if(snap.data().schemaVersion===2)continue;if(converted>=40)return {ok:true,more:true,converted};
+   await db.runTransaction(async tx=>{
+    const s=await tx.get(snap.ref);if(!s.exists||s.data().schemaVersion===2)return;const o=s.data();
+    const periodSnap=await tx.get(ref('settings','current'));const period=periodSnap.data()||{},acc=zero();
+    D.check(!o.merchantId||o.merchantId===MERCHANT,'يوجد سجل لتاجر آخر؛ يلزم إعداد مستقل قبل التجهيز');
+    const changes={schemaVersion:2};let amount=zero(),merchantId=MERCHANT;
+    let barcodeRef=null,barcodeSnap=null;
+    if(c==='orders'||c==='returns'){
+     changes.merchantId=MERCHANT;changes.kind=c==='returns'?'return':'order';changes.feeFils=D.legacyMoney(o.deliveryFee??2);D.check(changes.feeFils>=0,'رسوم قديمة سالبة');
+     if(c==='orders'){changes.priceFils=D.legacyMoney(o.price);changes.collectedFils=D.legacyMoney(o.collectedAmount??o.deliveredAmount??0);changes.archived=D.CLOSED.includes(o.status);D.check(changes.priceFils>=0&&changes.collectedFils>=0,'قيمة طلب قديمة سالبة');
+      const barcode=o.trackingId||o.barcode;if(barcode){barcodeRef=ref('barcodes',await hash(String(barcode).trim().toUpperCase()));barcodeSnap=await tx.get(barcodeRef);D.check(!barcodeSnap.exists||barcodeSnap.data().orderId===s.id,'باركود قديم مكرر: '+barcode);}
+     }else changes.collectionFils=D.legacyMoney(o.price??0);
+     if(o.driverUid)changes.driverUid=o.driverUid;
+     else if(o.driverEmail){const drivers=await tx.get(db.collection('drivers').where('email','==',o.driverEmail));const driver=drivers.docs.find(x=>x.data().uid===x.id&&x.data().active===true);if(driver)changes.driverUid=driver.id;}
+     amount={...amount,...D.finance({...o,...changes})};
+    }else if(c==='expenses'){changes.amountFils=D.legacyMoney(o.amount);amount.expense=changes.amountFils;merchantId='_boxit';}
+    else {changes.legacyReviewRequired=true;changes.amountFils=D.legacyMoney(o.amount);}
+    tx.update(s.ref,changes);if(barcodeRef&&!barcodeSnap.exists)tx.create(barcodeRef,{orderId:s.id,trackingId:o.trackingId||o.barcode});
+    if(c!=='transfers'){
+     const posted=o.archiveBatchId||null;tx.create(ref('financial_events','migration_'+c+'_'+s.id),{...amount,type:'legacy_opening',entityId:s.id,merchantId,actorUid:a.uid,createdAt:o.collectedAt||o.createdAt||stamp(),postingId:posted,migratedAt:stamp(),sourceCollection:c});
+     const totals=add(acc,amount);delete totals.expense;tx.set(ref('merchant_accounts',MERCHANT),{...totals,updatedAt:stamp()},{merge:true});
+     tx.set(ref('settings','current'),{totalExpense:(period.totalExpense||0)+(amount.expense||0),period:add(period.period,posted?zero():amount),revision:(period.revision||0)+1,updatedAt:stamp()},{merge:true});
+    }
+    audit(tx,a,'migration',s.id,null,changes);
+   });converted++;
+  }
+ }
+ for(const c of ['notifications','complaints']){
+  const all=await db.collection(c).get();for(const s of all.docs){if(s.data().schemaVersion===2)continue;if(converted>=40)return {ok:true,more:true,converted};
+   await db.runTransaction(async tx=>{const fresh=await tx.get(s.ref);if(!fresh.exists||fresh.data().schemaVersion===2)return;const o=fresh.data();
+    if(c==='notifications')tx.update(s.ref,{schemaVersion:2,recipientUid:o.recipientUid||ADMIN,read:o.read===true});
+    else {D.check(!o.merchantId||o.merchantId===MERCHANT,'شكوى لتاجر آخر تحتاج مراجعة');tx.update(s.ref,{schemaVersion:2,merchantId:MERCHANT,driverUid:o.driverUid||null});}
+   });converted++;
+  }
+ }
+ await ref('settings','current').set({schemaReady:true,schemaVersion:2,updatedAt:stamp()},{merge:true});return {ok:true,more:false,converted};
+}
+
+return async ({action,payload={},requestId})=>{const u=auth.currentUser;D.check(u,"سجل الدخول أولاً");return {data:await api({auth:{uid:u.uid,token:{email:u.email}},data:{action,payload,requestId}})};};
+}
+
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,connectAuthEmulator} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,collection,doc,query,where,onSnapshot,connectFirestoreEmulator} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import * as firestoreSdk from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const app=initializeApp({apiKey:'AIzaSyDdm4Yi6NUQby24qt6iU5R6h0bGKgkJ7Rs',authDomain:'maya-art.firebaseapp.com',projectId:'maya-art',storageBucket:'maya-art.firebasestorage.app',messagingSenderId:'184727070685',appId:'1:184727070685:web:21389b30042b5066487834'});
+const auth=getAuth(app),db=getFirestore(app);
+// Emulator mode is explicit and works only on loopback hosts. Never enabled on the live site.
+if(['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('emulator')==='1'){
+ connectAuthEmulator(auth,'http://127.0.0.1:9099');connectFirestoreEmulator(db,'127.0.0.1',8080);
+}
+const call=createApi({sdk:firestoreSdk,firestore:db,auth}),$=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Number(n||0)/1000).toFixed(3)+' د.أ';
+const ms=v=>v?.toMillis?.()??(typeof v==='number'?v:(v?Date.parse(v)||0:0)),date=v=>ms(v)?new Date(ms(v)).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}):'—';
+const day=v=>ms(v)?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms(v))):'';
+let homeMonth='',homeFrom='',homeTo='';
+function syncHomeMonth(){const today=day(Date.now()),month=today.slice(0,7);if(homeMonth!==month){homeMonth=month;homeFrom=month+'-01';homeTo=today;return true;}return false;}
+let user=null,profile=null,page='home',preview='',filter='',search='',archiveCategory='delivered',archiveDate='',busy=false,generation=0,unsubs=[],stopCamera=null,modalUrl=null;
+const loaded=new Set();
+const data={orders:[],returns:[],drivers:[],transfers:[],expenses:[],events:[],archives:[],complaints:[],notifications:[],audit:[],history:[],account:{},settings:{}};
+const admin=()=>profile?.role==='admin',driver=()=>profile?.role==='driver'||!!preview,store=()=>profile?.role==='store';
+const uid=()=>preview||user?.uid;
+const scopedOrders=()=>driver()?data.orders.filter(o=>o.driverUid===uid()):data.orders;
+const scopedReturns=()=>driver()?data.returns.filter(o=>o.driverUid===uid()):data.returns;
+const action=(label,a,id='',cls='')=>`<button class="${cls}" data-action="${a}" data-id="${esc(id)}">${label}</button>`;
+const stat=(label,value)=>`<div class="card"><div class="muted">${label}</div><div class="number">${value}</div></div>`;
+const empty=m=>`<div class="card empty">${m}</div>`;
+const input=(name,label,value='',type='text',required=true)=>`<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'min="0" step="0.001"':''}></label>`;
+const textarea=(name,label,value='',required=false)=>`<label>${label}<textarea name="${name}" ${required?'required':''}>${esc(value)}</textarea></label>`;
+const select=(name,label,items,value='')=>`<label>${label}<select name="${name}">${items.map(x=>{const [v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${v===value?'selected':''}>${esc(l)}</option>`;}).join('')}</select></label>`;
+function toast(m){$('toast').textContent=m;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').textContent='',6500);}
+function close(){stopCamera?.();stopCamera=null;if(modalUrl)URL.revokeObjectURL(modalUrl);modalUrl=null;$('modalHost').innerHTML='';}
+function modal(title,html){close();$('modalHost').innerHTML=`<div class="overlay"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><h3>${esc(title)}</h3>${action('إغلاق ✕','close')}</div>${html}</div></div>`;$('modalHost').querySelector('input,select,button')?.focus();}
+function form(title,actionName,html,extra={}){modal(title,`<form id="modalForm">${html}<p class="error" id="formError" role="alert"></p><button class="primary full">حفظ وتأكيد</button></form>`);const f=$('modalForm');const requestId=crypto.randomUUID();f.onsubmit=async e=>{e.preventDefault();if(busy)return;const p={...Object.fromEntries(new FormData(f)),...extra};for(const el of f.querySelectorAll('input[type=checkbox]'))p[el.name]=el.checked;
+ if(actionName==='status'&&p.status===S.DELIVERED&&p.deliveryType==='partial'&&f.elements.collected)p.collected=f.elements.collected.value;
+ if(actionName==='settle'||actionName==='reviewLegacyTransfer'){p.ids=[...f.querySelectorAll('[name=orderKey]:checked')].map(x=>x.value);p.confirmed=f.elements.confirmed.checked;}
+ try{await mutate(actionName,p,requestId);close();toast('تم الحفظ بنجاح');}catch(err){$('formError')&&($('formError').textContent=err.message);}};return f;}
+async function mutate(actionName,payload={},requestId=crypto.randomUUID()){
+ if(busy)throw Error('يوجد إجراء قيد التنفيذ');busy=true;const controls=[...document.querySelectorAll('button')].map(b=>[b,b.disabled]);controls.forEach(([b])=>b.disabled=true);
+ try{return (await call({action:actionName,payload,requestId})).data;}finally{busy=false;controls.forEach(([b,disabled])=>{if(b.isConnected)b.disabled=disabled;});render();}
+}
+function soundButton(){const b=$('soundToggle');if(!b)return;const s=alerts.state();b.textContent=s.wanted&&s.ready?'🔔 كتم الصوت':s.wanted?'🔊 استئناف الصوت':'🔊 تفعيل الصوت';b.setAttribute('aria-pressed',String(s.wanted&&s.ready));}
+const alerts=createAlerts({changed:soundButton,show:items=>{const n=items[items.length-1];$('notificationBanner').textContent=items.length===1?'إشعار جديد: '+String(n.title||'تحديث جديد'):'وصلت '+items.length+' إشعارات جديدة';$('notificationBanner').hidden=false;clearTimeout(alerts.bannerTimer);alerts.bannerTimer=setTimeout(()=>$('notificationBanner').hidden=true,9000);}});
+function watch(name,source){const token=generation;unsubs.push(onSnapshot(source,s=>{if(token!==generation)return;loaded.add(name);data[name]=s.docs?s.docs.map(d=>({id:d.id,...d.data()})):(s.data()||{});if(name==='notifications')alerts.ingest(data.notifications,s.metadata);if(name==='orders')data.orders=data.orders.map(o=>({...o,status:orderStatus(o),deliveryType:deliveryType(o)}));render();},e=>{if(token===generation)toast('تعذر تحميل '+name+': '+e.message);}));}
+function subscribe(){
+ const c=n=>collection(db,n),scoped=n=>admin()?c(n):query(c(n),where(profile.role==='store'?'merchantId':'driverUid','==',user.uid));
+ watch('orders',scoped('orders'));watch('history',scoped('order_events'));watch('returns',scoped('returns'));watch('complaints',scoped('complaints'));
+ watch('notifications',query(c('notifications'),where('recipientUid','==',user.uid)));
+ if(admin()){
+  watch('drivers',c('drivers'));watch('transfers',c('transfers'));watch('expenses',c('expenses'));watch('archives',c('archives'));watch('events',c('financial_events'));watch('audit',c('accounting_history'));watch('settings',doc(db,'settings','current'));
+ }else if(store()){watch('archives',query(c('merchant_postings'),where('merchantId','==',user.uid)));watch('transfers',query(c('transfers'),where('merchantId','==',user.uid)));watch('events',query(c('financial_events'),where('merchantId','==',user.uid)));}
+
+}
+$('loginForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;$('loginError').textContent='';try{await signInWithEmailAndPassword(auth,f.elements.email.value.trim(),f.elements.password.value);f.elements.password.value='';}catch(err){$('loginError').textContent='تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.';}finally{b.disabled=false;}};
+onAuthStateChanged(auth,async u=>{const token=++generation;unsubs.forEach(f=>f());unsubs=[];loaded.clear();close();for(const k of Object.keys(data))data[k]=['account','settings'].includes(k)?{}:[];user=u;alerts.reset(u?.uid);$('notificationBanner').hidden=true;profile=null;preview='';page='home';$('login').hidden=!!u;$('app').hidden=!u;if(!u)return;
+ try{const p=(await call({action:'profile'})).data;if(token!==generation)return;profile=p;subscribe();render();}catch(e){if(token===generation){toast('تعذر التعرف على صلاحيات الحساب: '+e.message);await signOut(auth);}}
+});
+function tabs(){let t=[['home','الرئيسية'],['orders','الشحنات'],['returns','المرتجعات'],['archives','الأرشيف'],['complaints','الشكاوى'],['notifications','الإشعارات']];if(!driver())t.splice(3,0,['finance','المالية'],['reports','التقارير']);if(admin()&&!preview)t.push(['drivers','السائقون'],['audit','سجل التدقيق']);return t;}
+function render(){if(!profile)return;data.account=data.events.reduce((a,e)=>{for(const k of ['collected','fees','merchant','settled'])a[k]+=Number(e[k]||0);return a;},{collected:0,fees:0,merchant:0,settled:0});data.settings.totalExpense=data.events.reduce((a,e)=>a+Number(e.expense||0),0);document.body.classList.toggle('store',store());$('brand').innerHTML=store()?'Maya Art<small>بوابة المتجر</small>':driver()?'Box It Driver<small>لوحة السائق</small>':'Box It<small>إدارة العمليات والتوصيل</small>';
+ $('mode').innerHTML=admin()?`<div class="actions">${action('وضع الإدارة','adminMode','',!preview?'active':'')}<select id="previewDriver"><option value="">معاينة حساب سائق</option>${data.drivers.filter(d=>d.active).map(d=>`<option value="${esc(d.id)}" ${preview===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div>`:'';
+ const t=tabs();if(!t.some(([k])=>k===page))page='home';const unread=data.notifications.filter(n=>!n.read).length;
+ $('tabs').innerHTML=t.map(([k,l])=>action(l+(k==='notifications'&&unread?' ('+unread+')':''),'page',k,page===k?'active':'')).join('');
+ $('bottom').innerHTML=[action('الرئيسية','page','home'),action('الشحنات','page','orders'),...(!driver()?[action('＋ إضافة','newOrder','','primary'),action('الحسابات','page','finance')]:[action('المرتجعات','page','returns')])].join('');
+ $('systemNotice').innerHTML=admin()&&loaded.has('settings')&&!data.settings.schemaReady?`<div class="notice">يلزم تجهيز البيانات القديمة قبل تفعيل الكتابة. تبقى بياناتك محفوظة.${action('معاينة وتجهيز البيانات','migration')}</div>`:'';
+ const views={home:homeHtml,orders:ordersHtml,archives:archivesHtml,returns:returnsHtml,finance:financeHtml,reports:reportsHtml,drivers:driversHtml,complaints:complaintsHtml,notifications:notificationsHtml,audit:auditHtml};$('content').innerHTML=(!loaded.has('orders')||(!driver()&&['finance','reports'].includes(page)&&!loaded.has('events')))?empty('جارٍ تحميل البيانات…'):views[page]();
+ if(busy)document.querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+function orderStats(list){return `<div class="grid">${stat('إجمالي الطلبات',list.length)}${stat('نشطة',list.filter(o=>!CLOSED.includes(o.status)).length)}${stat('تم التوصيل — كامل',list.filter(o=>o.status===S.DELIVERED&&o.deliveryType!=='partial').length)}${stat('تم التوصيل — جزئي',list.filter(o=>o.status===S.DELIVERED&&o.deliveryType==='partial').length)}${stat('مؤجلة',list.filter(o=>o.status===S.DEFERRED).length)}${stat('ملغاة',list.filter(o=>o.status===S.CANCELLED).length)}${stat('التحصيل الفعلي',money(list.reduce((n,o)=>n+finance(o).collected,0)))}</div>`;}
+function homeHtml(){syncHomeMonth();const inRange=o=>{const created=day(o.createdAt);return created&&(!homeFrom||created>=homeFrom)&&(!homeTo||created<=homeTo);},orders=scopedOrders().filter(inRange);return `<h2>${driver()?'إحصاءات السائق':store()?'لوحة Maya Art':'لوحة عمليات Box It'}</h2><div class="card"><h3>فترة لوحة الرئيسية</h3><div class="row">${input('homeFrom','من تاريخ',homeFrom,'date',false)}${input('homeTo','إلى تاريخ',homeTo,'date',false)}</div><div class="actions">${action('الشهر الحالي','homeRangePreset','month')}${action('اليوم','homeRangePreset','today')}</div><p class="muted">تُحسب أرقام الطلبات حسب تاريخ إنشائها. تتجدد الفترة تلقائيًا مع بداية كل شهر.</p></div>${orderStats(orders)}<div class="card"><h3>إجراءات سريعة</h3><div class="actions">${!driver()?action('إنشاء شحنة','newOrder','','primary'):''}${action('عرض الشحنات','page','orders')}${!driver()?action('طلب مرتجع','newReturn'):''}</div></div>`;}
+function matches(o){return matchesOrder(o,search);}
+function searchField(){return `<input id="search" value="${esc(search)}" placeholder="بحث بالباركود أو الاسم أو الهاتف">`;}
+function searchBar(){return `${searchField()}<div class="filters">${select('statusFilter','الحالة',[['active','كل الباقيات'],S.NEW,S.PROGRESS,S.DEFERRED,S.BLOCKED],filter||'active')}</div>`;}
+function orderCard(o,archive=false){return `<div class="card order"><div class="order-top"><strong>${esc(o.customer)}</strong><span class="badge ${CLOSED.includes(o.status)?'closed':o.status===S.DEFERRED?'deferred':''}">${esc(o.status)}${o.status===S.DELIVERED?' — '+(o.deliveryType==='partial'?'جزئي':'كامل'):o.status===S.BLOCKED&&o.blockedReason?' — '+esc(o.blockedReason):''}</span></div><div class="muted">${esc(o.area)} · ${esc(o.phone)}<br>باركود: ${esc(o.trackingId||o.barcode||o.id)}<br>تاريخ الطلب: ${date(o.createdAt)}${o.archiveBatchId?'<br>الترحيل: '+date(o.archivedAt):''}</div><p><b>${money(o.priceFils??Math.round(Number(o.price||0)*1000))}</b>${o.isUrgent?' <span class="badge">مستعجل</span>':''}</p><div class="actions">${action('التفاصيل والسجل','details',o.id)}${!store()&&!archive&&!preview&&(!driver()||!terminal(o))?action('تحديث الحالة','status',o.id,'primary'):''}${!driver()&&!archive&&(!store()||!terminal(o))?action('تعديل','editOrder',o.id):''}${admin()&&!preview&&!archive&&!terminal(o)?action('إسناد','assignOne',o.id):''}${admin()&&!preview&&archive?action('استعادة','restore',o.id):''}${!driver()&&!preview&&archive&&o.status===S.DELIVERED?action('إنشاء مرتجع','createReturnFromOrder',o.id):''}${action('اتصال وتواصل','contact',o.id)}${action('شكوى','newComplaint',o.id)}</div>${admin()&&!preview&&!archive&&!terminal(o)?`<label><input type="checkbox" name="bulk" value="${esc(o.id)}">تحديد للإسناد الجماعي</label>`:''}</div>`;}
+function ordersHtml(){let list=scopedOrders().filter(o=>!isArchivedOrder(o)&&o.status!==S.DELIVERED);if(filter==='active'||!filter)list=list.filter(o=>!terminal(o));else list=list.filter(o=>o.status===filter);list=list.filter(matches).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));return `<h2>إدارة الشحنات</h2><div class="actions">${!driver()?action('شحنة جديدة','newOrder','','primary'):''}${admin()&&!preview?action('إسناد المحدد','assignBulk'):''}${action('تصدير CSV','export')}</div>${searchBar()}${list.map(o=>orderCard(o)).join('')||empty('لا توجد شحنات مطابقة')}`;}
+function archivedActionDate(o,status){const events=data.history.filter(h=>h.orderId===o.id&&orderStatus({status:h.status})===status).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));return events[0]?.createdAt||(status===S.DELIVERED?o.collectedAt:null)||o.cancelledAt||null;}
+function archivesHtml(){const status=archiveCategory==='cancelled'?S.CANCELLED:S.DELIVERED;let list=scopedOrders().filter(o=>archiveCategory==='cancelled'?isArchivedOrder(o)&&o.status===S.CANCELLED:o.status===S.DELIVERED).filter(matches);if(archiveDate)list=list.filter(o=>day(archivedActionDate(o,status))===archiveDate);const deliveredReturns=data.returns.filter(r=>[R.DONE,R.CONVERTED].includes(r.status)).filter(r=>matches({...r,trackingId:r.sourceTrackingId,barcode:r.sourceTrackingId}));let returnRows=deliveredReturns.map(r=>({date:r.completedAt||r.convertedAt||r.updatedAt||r.createdAt,html:`<div class="card"><div class="order-top"><b>${esc(r.customer)}</b><span class="badge closed">${esc(r.status)}</span></div><p>${esc(r.details)}</p><div class="muted">${esc(r.phone)} · ${esc(r.area)} · ${date(r.completedAt||r.updatedAt)}<br>التحصيل: ${money(r.collectionFils??0)} · الرسوم: ${money(r.feeFils??0)}${r.sourceTrackingId?'<br>الشحنة الأصلية: '+esc(r.sourceTrackingId):''}</div></div>`}));if(archiveDate)returnRows=returnRows.filter(r=>day(r.date)===archiveDate);else if(archiveCategory!=='returns')returnRows=[];const selected=archiveCategory==='returns'?returnRows.map(r=>r.html).join('')||empty(archiveDate?'لا توجد مرتجعات بهذا التاريخ':'لا توجد مرتجعات وصلت للمتجر'):list.sort((a,b)=>ms(archivedActionDate(b,status)||b.archivedAt)-ms(archivedActionDate(a,status)||a.archivedAt)).map(o=>orderCard(o,true)).join('')||empty(archiveDate?'لا توجد طلبات في هذا القسم بهذا التاريخ':'لا توجد طلبات في هذا القسم');return `<h2>الأرشيف</h2><p class="muted">كل شحنة تم تسليمها تظهر هنا مباشرة. الترحيل المالي يبقى إجراءً منفصلًا لحفظ الحركات.</p><div class="actions archive-categories"><button data-action="archiveCategory" data-id="delivered" class="${archiveCategory==='delivered'?'active':''}">تم التسليم (${scopedOrders().filter(o=>o.status===S.DELIVERED).length})</button><button data-action="archiveCategory" data-id="cancelled" class="${archiveCategory==='cancelled'?'active':''}">الملغي (${scopedOrders().filter(o=>isArchivedOrder(o)&&o.status===S.CANCELLED).length})</button><button data-action="archiveCategory" data-id="returns" class="${archiveCategory==='returns'?'active':''}">المرتجعات (${deliveredReturns.length})</button></div><div class="card archive-date-filter"><label for="archiveDate">${archiveCategory==='cancelled'?'تاريخ الإلغاء':archiveCategory==='returns'?'تاريخ تسليم المرتجع':'تاريخ التسليم'}</label><div class="actions"><input id="archiveDate" type="date" value="${esc(archiveDate)}"><button data-action="clearArchiveDate">كل التواريخ</button></div></div>${searchField()}${selected}`;}
+function driverOptions(){return data.drivers.filter(d=>d.active).map(d=>[d.id,d.name]);}
+function driversHtml(){return `<h2>إدارة السائقين</h2>${action('إضافة حساب سائق','newDriver','','primary')}${data.drivers.map(d=>`<div class="card"><h3>${esc(d.name)}</h3><div class="muted">${esc(d.email)} · ${esc(d.phone)}<br>UID: ${esc(d.uid||d.id)} · ${d.active?'نشط':'غير نشط'}</div><p>العبء النشط: ${data.orders.filter(o=>o.driverUid===d.id&&!CLOSED.includes(o.status)).length}</p>${action('تعديل وتفعيل','editDriver',d.id)}</div>`).join('')||empty('لا يوجد سائقون. أضف حساب Firebase Authentication موجوداً باستخدام UID.')}`;}
+function periodTotals(){const out={collected:0,fees:0,merchant:0,expense:0,settled:0};for(const e of data.events.filter(e=>e.postingId===null))for(const k of Object.keys(out))out[k]+=Number(e[k]||0);return out;}
+function merchantExpenseListHtml(){const items=data.events.filter(e=>e.type==='merchant_expense').sort((a,b)=>ms(b.createdAt)-ms(a.createdAt)).slice(0,100);return `<h3>مشتريات على حساب المتجر</h3><p class="muted">هذه المشتريات تخصم من مستحقات Maya Art، وتظهر في ملخص الترحيل بعد تأكيده.</p>${items.map(e=>`<div class="card"><b>${esc(e.title||'مشتريات')}</b> · ${money(e.amountFils??Math.max(0,-Number(e.merchant||0))) }<div class="muted">المحل: ${esc(e.vendor||'—')} · ${date(e.createdAt)}<br>${esc(e.notes||'') }<br>${e.postingId?'مشمولة في ترحيل '+esc(e.postingId):'بانتظار الترحيل'}</div></div>`).join('')||empty('لا توجد مشتريات مسجلة على حساب المتجر')}`;}
+let financeArchiveFrom='',financeArchiveTo='';
+function transferRangeDate(t){return /^\d{4}-\d{2}-\d{2}$/.test(String(t.transferDate||''))?t.transferDate:day(t.createdAt);}
+function financeArchiveHtml(){const hasRange=!!(financeArchiveFrom&&financeArchiveTo),validRange=hasRange&&financeArchiveFrom<=financeArchiveTo,within=d=>{const value=day(d);return value&&value>=financeArchiveFrom&&value<=financeArchiveTo;},withinTransfer=t=>{const value=transferRangeDate(t);return value&&value>=financeArchiveFrom&&value<=financeArchiveTo;};if(!validRange)return `<h3>أرشيف المالية</h3><div class="card"><p>اختاري تاريخ البداية والنهاية لعرض التحويلات والحساب خلال الفترة.</p><div class="row">${input('financeArchiveFrom','من تاريخ',financeArchiveFrom,'date',false)}${input('financeArchiveTo','إلى تاريخ',financeArchiveTo,'date',false)}</div><div class="actions">${action('اليوم','financeRangePreset','today')}${action('هذا الشهر','financeRangePreset','month')}${action('مسح التاريخ','clearFinanceRange')}</div><p class="muted">الترحيل لا يمسح السجلات. التحويلات تُحسب بتاريخ تنفيذها والحركات بتاريخ تسجيلها.</p>${hasRange?'<p class="error">تاريخ البداية يجب أن يسبق تاريخ النهاية أو يساويه.</p>':''}</div>`;const events=data.events.filter(e=>within(e.createdAt)),paid=data.transfers.filter(t=>(t.type==='settlement'&&t.method==='CliQ'&&t.confirmed===true)||(t.legacyReviewRequired&&t.reviewed===true&&t.confirmed===true)).filter(withinTransfer);const totals=events.reduce((sum,e)=>{sum.collected+=Number(e.collected||0);sum.fees+=Number(e.fees||0);sum.merchant+=Number(e.merchant||0);sum.expense+=Number(e.expense||0);sum.merchantPurchase+=Number(e.type==='merchant_expense'?(e.amountFils??Math.max(0,-Number(e.merchant||0))):0);return sum;},{collected:0,fees:0,merchant:0,expense:0,merchantPurchase:0});const transferred=paid.reduce((sum,t)=>sum+Number(t.amountFils??Number(t.amount||0)*1000),0);const stats=store()?`${stat('صافي حساب المتجر خلال الفترة',money(totals.merchant))}${stat('التحويلات المستلمة',money(transferred))}${stat('مشتريات على حساب المتجر',money(totals.merchantPurchase))}${stat('التحصيل من الزبائن',money(totals.collected))}${stat('أجور التوصيل',money(totals.fees))}`:`${stat('المحوّل فعليًا إلى المتجر',money(transferred))}${stat('أجور Box It',money(totals.fees))}${stat('مصروفات Box It التشغيلية',money(totals.expense))}${stat('صافي تشغيل Box It',money(totals.fees-totals.expense))}${stat('مشتريات مخصومة من المتجر',money(totals.merchantPurchase))}${stat('إجمالي التحصيل',money(totals.collected))}`;return `<h3>أرشيف المالية</h3><div class="card"><div class="row">${input('financeArchiveFrom','من تاريخ',financeArchiveFrom,'date',false)}${input('financeArchiveTo','إلى تاريخ',financeArchiveTo,'date',false)}</div><div class="actions">${action('اليوم','financeRangePreset','today')}${action('هذا الشهر','financeRangePreset','month')}${action('مسح التاريخ','clearFinanceRange')}</div><p class="muted">من ${esc(financeArchiveFrom)} إلى ${esc(financeArchiveTo)}. كل الأرقام تخص حساب ${store()?'المتجر':'الإدارة'} فقط؛ الترحيل لا يحذف السجلات.</p><div class="grid">${stats}</div>${!store()?`<h3>التحويلات الفعلية خلال الفترة</h3>${paid.sort((a,b)=>transferRangeDate(b).localeCompare(transferRangeDate(a))).map(t=>`<div class="card"><b>${esc(t.title||'تسوية CliQ للمتجر')}</b> · ${money(t.amountFils??Number(t.amount||0)*1000)}<div class="muted">التاريخ: ${esc(transferRangeDate(t))} · المرجع: ${esc(t.reference||t.refNo||'—')}</div></div>`).join('')||empty('لا توجد تحويلات مؤكدة ضمن الفترة')}`:''}</div>`;}
+function financeHtml(){const isAdmin=admin()&&!preview,p=periodTotals(),storePurchases=data.events.filter(e=>e.type==='merchant_expense'&&e.postingId===null).reduce((n,e)=>n+Number(e.amountFils??Math.max(0,-Number(e.merchant||0))),0);return `<h2>${store()?'كشف حساب Maya Art':'المالية والمحاسبة'}</h2>${isAdmin?`<h3>الفترة الحالية</h3><div class="grid">${stat('التحصيل الفعلي',money(p.collected))}${stat('أجور التوصيل',money(p.fees))}${stat('صافي التاجر للفترة',money(p.merchant))}${stat('مشتريات على حساب المتجر',money(storePurchases))}${stat('المصروفات التشغيلية',money(p.expense))}</div><div class="actions">${action('ترحيل','post','','primary')}${action('تسجيل تسوية CliQ','settle')}${action('مصروف تشغيلي','expense')}${action('مشتريات على حساب المتجر','merchantExpense')}${action('سجل الحركات المالية','ledger')}</div>`:store()?`<div class="actions">${action('سجل الحركات المالية','ledger')}</div>`:''}${isAdmin||store()?financeArchiveHtml():''}${!driver()?merchantExpenseListHtml():''}${isAdmin&&data.transfers.some(t=>t.legacyReviewRequired&&!t.reviewed)?'<div class="notice">توجد تحويلات قديمة تحتاج مراجعة وربط قبل احتساب إجمالي التحويلات الفعلية.</div>':''}`;}
+function ledgerHtml(){const entries=data.archives.filter(x=>x.type==='period_posting').sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));return entries.map(x=>`<div class="card"><h3>ترحيل فترة مالية</h3><div class="muted">تاريخ الترحيل: ${date(x.createdAt)}<br>رقم الترحيل: ${esc(x.id)}</div><p>عدد الطلبات: ${esc(x.orderCount)}</p><p>التحصيل: ${money(x.collected??Number(x.collectedAmount||0)*1000)}</p><p>أجور التوصيل: ${money(x.fees??Number(x.deliveryFees||0)*1000)}</p><p>صافي التاجر: ${money(x.merchant??Number(x.merchantNet||0)*1000)}</p>${!store()?`<p>المصروفات: ${money(x.expense??Number(x.expenses||0)*1000)}</p>`:''}<p>التسويات المسجلة خلال الفترة: ${money(x.settled)}</p><div class="muted">إقفال فترة؛ لا يمثل تحويلاً بنكياً جديداً. تفاصيل الطلبات محفوظة في سجلاتها.</div></div>`).join('')||empty('لا توجد عمليات ترحيل مؤكدة بعد؛ الحركات الحالية محفوظة ضمن حسابات الفترة');}
+function returnsHtml(){const activeReturns=scopedReturns().filter(r=>![R.DONE,R.CONVERTED].includes(r.status));return `<h2>المرتجعات قيد الإرجاع</h2>${!driver()?action('طلب مرتجع جديد','newReturn','','primary'):''}<p class="muted">تظهر هنا المرتجعات التي لم يتم تأكيد تسليمها للمتجر بعد. بعد التأكيد تنتقل إلى الأرشيف ← المرتجعات.</p>${activeReturns.map(r=>`<div class="card"><div class="order-top"><b>${esc(r.customer)}</b><span class="badge">${esc(r.status)}</span></div><p>${esc(r.details)}</p><div class="muted">${esc(r.phone)} · ${esc(r.area)} · ${date(r.createdAt)}<br>التحصيل: ${money(r.collectionFils??Number(r.price||0)*1000)} · الرسوم: ${money(r.feeFils??Number(r.deliveryFee||0)*1000)}<br>${r.sourceTrackingId?'مرتبط بالشحنة: '+esc(r.sourceTrackingId):''}<br>${esc(r.driverName||'غير مسند')}</div><div class="actions">${admin()&&!preview&&[R.NEW,R.WAITING,R.ASSIGNED].includes(r.status)?action('إسناد','assignReturn',r.id):''}${!store()&&!preview&&r.status===R.ASSIGNED?action('تأكيد الاستلام','pickupReturn',r.id):''}${admin()&&!preview&&r.status===R.PICKED?action('تسليم للمتجر','completeReturn',r.id):''}${store()&&r.status===R.PICKED?action('تأكيد استلام المرتجع','completeReturn',r.id,'primary'):''}${admin()&&!preview&&[R.PICKED,R.DONE].includes(r.status)&&!r.convertedOrderId?action('إنشاء شحنة جديدة ببيانات مستقلة','convertReturn',r.id,'primary'):''}${admin()&&!preview?action('تعديل المبلغ والرسوم','editReturn',r.id):''}</div></div>`).join('')||empty('لا توجد مرتجعات بانتظار التسليم للمتجر')}`;}
+function complaintsHtml(){return `<h2>الشكاوى</h2>${data.complaints.map(c=>`<div class="card"><b>${esc(c.category)} — ${esc(c.status)}</b><p>${esc(c.description)}</p><div class="muted">طلب: ${esc(c.orderId)} · ${date(c.createdAt)}</div><p>${esc(c.resolution||'')}</p>${admin()&&!preview?action('معالجة الشكوى','resolveComplaint',c.id):''}</div>`).join('')||empty('لا توجد شكاوى. يمكنك إضافة شكوى من بطاقة الطلب.')}`;}
+function notificationsHtml(){return `<h2>الإشعارات</h2>${[...data.notifications].sort((a,b)=>ms(b.createdAt)-ms(a.createdAt)).map(n=>`<div class="card"><b>${n.read?'':'● '}${esc(n.title)}</b><div class="muted">${date(n.createdAt)}</div>${action('فتح','openNotification',n.id)}</div>`).join('')||empty('لا توجد إشعارات')}`;}
+function auditHtml(){return `<h2>سجل التدقيق</h2>${[...data.audit].sort((a,b)=>ms(b.createdAt)-ms(a.createdAt)).map(a=>`<div class="card"><b>${esc(a.action)}</b><div class="muted">${date(a.createdAt)} · ${esc(a.role)} · ${esc(a.actorUid)}<br>السجل: ${esc(a.entityId)}</div>${action('القيم السابقة والجديدة','auditDetail',a.id)}</div>`).join('')||empty('لا توجد تغييرات مسجلة')}`;}
+let reportFrom='',reportTo='';
+function reportData(){const inRange=v=>{const d=day(v);return d&&(!reportFrom||d>=reportFrom)&&(!reportTo||d<=reportTo);};return {orders:scopedOrders().filter(o=>inRange(o.createdAt)),events:data.events.filter(e=>inRange(e.createdAt)),returns:scopedReturns().filter(r=>inRange(r.createdAt))};}
+function reportsHtml(){const r=reportData(),totals={collected:0,fees:0,merchant:0,expense:0,settled:0};for(const e of r.events)for(const k of Object.keys(totals))totals[k]+=e[k]||0;return `<h2>التقارير</h2><div class="card"><div class="actions">${action('اليوم','reportPreset','day')}${action('آخر 7 أيام','reportPreset','week')}${action('هذا الشهر','reportPreset','month')}${action('كل الفترات','reportPreset','all')}</div><div class="row">${input('reportFrom','من تاريخ',reportFrom,'date',false)}${input('reportTo','إلى تاريخ',reportTo,'date',false)}</div><p class="muted">الأعداد بحسب تاريخ إنشاء الطلب؛ الحركات بحسب تاريخ تسجيلها المحاسبي. تشمل التعديلات الموجبة والسالبة.</p></div>${orderStats(r.orders)}<div class="grid">${stat('تحصيل حركات الفترة',money(totals.collected))}${stat('أجور الفترة',money(totals.fees))}${stat('صافي التاجر',money(totals.merchant))}${stat('تسويات الفترة',money(totals.settled))}${!store()?stat('المصروفات',money(totals.expense)):''}${stat('المرتجعات',r.returns.length)}</div>${action('تصدير الطلبات ضمن الفترة CSV','exportReport','','primary')}${admin()?`<h3>أداء السائقين ضمن الفترة</h3>${data.drivers.map(d=>`<div class="card"><b>${esc(d.name)}</b>${orderStats(r.orders.filter(o=>o.driverUid===d.id))}</div>`).join('')}`:''}`;}
+const governorates=['عمان','الزرقاء','إربد','البلقاء','مادبا','الطفيلة','معان','العقبة','المفرق','جرش','عجلون','الكرك'];
+function orderForm(o={}){return `<div class="row">${input('customer','اسم العميل',o.customer)}${input('phone','الهاتف',o.phone,'tel')}</div><div class="row">${select('governorate','المحافظة',governorates,o.governorate==='السلط'?'البلقاء':o.governorate)}${input('area','المنطقة',o.area)}</div><div class="row">${input('price','قيمة الطرد (تشمل أجرة التوصيل)',(o.priceFils??Number(o.price||0)*1000)/1000,'number')}${input('fee','أجرة التوصيل',(o.feeFils??Number(o.deliveryFee??2)*1000)/1000,'number')}</div><div class="notice" id="netPreview"></div>${!o.id?input('barcode','الباركود (اختياري؛ يولد تلقائياً إذا ترك فارغاً)','','text',false)+action('مسح بالكاميرا','scan'):''}${textarea('notes','الملاحظات',o.notes)}<label><input type="checkbox" name="isUrgent" ${o.isUrgent?'checked':''}>مستعجل</label>`;}
+function netPreview(){const f=$('modalForm');if(f?.elements.price&&$('netPreview'))$('netPreview').textContent='صافي التاجر المتوقع: '+money(Math.round((Number(f.elements.price.value)-Number(f.elements.fee.value))*1000));}
+function findOrder(id){const o=data.orders.find(o=>o.id===id);if(!o)throw Error('الطلب غير متاح');return o;}
+async function details(id){const o=findOrder(id),f=finance(o);modal('تفاصيل الشحنة',`<div class="card"><h3>${esc(o.customer)}</h3><p>${esc(o.phone)} · ${esc(o.area)}</p><p>الباركود: ${esc(o.trackingId||o.barcode||o.id)}</p><p>قيمة الطرد: ${money(o.priceFils??Number(o.price||0)*1000)}</p><p>التحصيل الفعلي: ${money(f.collected)}</p>${!driver()?`<p>أجرة التوصيل: ${money(f.fees)} · صافي التاجر: ${money(f.merchant)}</p><p>المسوّى من الطلب: ${money(o.settledFils)}</p>`:''}<p>الحالة: ${esc(o.status)}</p><p>المندوب: ${esc(o.driverName||'غير مسند')}</p><p>الملاحظات: ${esc(o.notes||'—')}</p><div class="muted">إنشاء: ${date(o.createdAt)}<br>تحصيل أصلي: ${date(o.collectedAt)}<br>ترحيل: ${date(o.archivedAt)}</div></div>${data.history.filter(h=>h.orderId===id).sort((a,b)=>ms(a.createdAt)-ms(b.createdAt)).map(h=>`<div class="card">${esc(h.status)} · ${esc(h.note)}<div class="muted">${date(h.createdAt)}</div></div>`).join('')}${(o.events||[]).map(e=>`<div class="card">${esc(e.status)} · ${esc(e.note)}<div class="muted">${esc(e.by)} · ${esc(e.at)}</div></div>`).join('')}${admin()?data.audit.filter(a=>a.entityId===id).sort((a,b)=>ms(a.createdAt)-ms(b.createdAt)).map(a=>`<div class="card">${esc(a.action)} · ${date(a.createdAt)} · ${esc(a.actorUid)}</div>`).join(''):''}${o.proofId?action('عرض صورة الإثبات','viewProof',id):''}${!store()&&!preview?action('رفع صورة إثبات','proof',id):''}`);}
+function statusForm(id){const o=findOrder(id);const statuses=admin()?Object.values(S):Object.values(S).filter(s=>s!==S.NEW);const f=form('تحديث حالة الطلب','status',select('status','الحالة',statuses,o.status)+`<div id="outcomeFields"></div>`+textarea('note','السبب / الملاحظة')+`<div id="refusal"></div>`,{id});
+ const amounts=()=>{const price=o.priceFils??Number(o.price||0)*1000;$('partial').innerHTML=f.elements.deliveryType.value==='partial'?input('collected','المبلغ المحصل فعلياً',o.deliveryType==='partial'?(o.collectedFils??0)/1000:'','number'):`<div class="notice">سيعتمد تحصيل ${money(price)} تلقائياً.</div>`;};
+ const change=()=>{const status=f.elements.status.value;$('outcomeFields').innerHTML=status===S.DELIVERED?select('deliveryType','نوع التوصيل',[['full','كامل'],['partial','جزئي']],o.deliveryType||'full')+'<div id="partial"></div>':status===S.BLOCKED?select('blockedReason','سبب التعليق',BLOCKED_REASONS,o.blockedReason||'لا رد'):'';if(status===S.DELIVERED){f.elements.deliveryType.onchange=amounts;amounts();}$('refusal').innerHTML=status===S.CANCELLED?'<label><input type="checkbox" name="refused">رفض العميل بعد وصول السائق (تطبق رسوم التوصيل)</label><label><input type="checkbox" name="feePaid">دفع العميل أجرة التوصيل</label>':'';f.elements.note.required=[S.DEFERRED,S.CANCELLED].includes(status);};f.elements.status.onchange=change;change();}
+function settlementForm(){const list=[...data.orders.map(o=>({...o,key:'orders:'+o.id})),...data.returns.map(o=>({...o,key:'returns:'+o.id}))].map(o=>({...o,due:Math.max(0,finance(o).merchant-(o.settledFils||0))})).filter(o=>o.due>0);form('تسجيل تسوية CliQ فعلية','settle',`<div class="notice">التطبيق يسجل تحويلك الفعلي ولا ينفذ الدفع. يمكنك تسوية كامل الرصيد أو جزء منه مع تحديد الطلبات.</div>${input('amount','المبلغ','','number')}${input('reference','مرجع CliQ الفريد')}${input('date','تاريخ التحويل',day(Date.now()),'date')}<h3>الطلبات المشمولة</h3>${list.map(o=>`<label><input name="orderKey" type="checkbox" value="${esc(o.key)}" checked>${esc(o.customer)} — ${money(o.due)}</label>`).join('')||empty('لا توجد مستحقات موجبة')}<label><input name="confirmed" type="checkbox" required>أؤكد تنفيذ التحويل فعلياً</label>`);}
+function returnForm(o={},sourceOrderId=''){const linked=!!sourceOrderId;form(linked?'إنشاء مرتجع من شحنة مسلّمة':'طلب مرتجع','createReturn',(linked?`<div class="notice">المرتجع مرتبط بالشحنة ${esc(o.trackingId||o.id)}. سيُنشأ سجل مرتجع مستقل، وتبقى الشحنة المؤرشفة محفوظة.</div>`:'')+input('customer','اسم العميل',o.customer||'')+input('phone','الهاتف',o.phone||'','tel')+input('area','المنطقة',o.area||'')+textarea('details','سبب / تفاصيل المرتجع','',true)+input('amount','مبلغ المرتجع',o.id?(finance(o).collected/1000):0,'number')+input('fee','أجرة التوصيل',o.id?((o.feeFils??Number(o.deliveryFee||2)*1000)/1000):2,'number')+textarea('notes','الملاحظات'),linked?{sourceOrderId}:{});}
+function driverForm(id){const d=data.drivers.find(d=>d.id===id)||{};form('حساب سائق موجود في Authentication','saveDriver',input('uid','Firebase UID من Authentication',d.uid||'')+input('email','بريد السائق من Authentication',d.email||'','email')+input('name','اسم السائق',d.name)+input('phone','الهاتف',d.phone,'tel')+input('vehicle','المركبة',d.vehicle,'text',false)+`<label><input name="active" type="checkbox" ${d.active!==false?'checked':''}>حساب نشط</label>`);}
+function exportCSV(list){const safe=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const rows=[['باركود','العميل','الهاتف','المنطقة','قيمة الطرد','التحصيل','الأجور','صافي التاجر','الحالة','تاريخ الطلب','تاريخ التحصيل','تاريخ الترحيل'],...list.map(o=>{const f=finance(o);return [o.trackingId||o.barcode||o.id,o.customer,o.phone,o.area,(o.priceFils??Number(o.price||0)*1000)/1000,f.collected/1000,driver()?'':f.fees/1000,driver()?'':f.merchant/1000,o.status,date(o.createdAt),date(o.collectedAt),date(o.archivedAt)];})];const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='maya-art-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function scan(){if(!('BarcodeDetector' in window)){toast('المسح بالكاميرا غير مدعوم بهذا المتصفح؛ أدخل الباركود يدوياً.');return;}const f=$('modalForm');if(!f)return;const video=document.createElement('video');video.setAttribute('playsinline','');video.muted=true;f.prepend(video);const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});video.srcObject=stream;await video.play();let stopped=false;stopCamera=()=>{stopped=true;stream.getTracks().forEach(t=>t.stop());video.remove();};const detector=new window.BarcodeDetector();const tick=async()=>{if(stopped)return;try{const codes=await detector.detect(video);if(codes.length){f.elements.barcode.value=codes[0].rawValue;stopCamera();stopCamera=null;return;}}catch(e){stopCamera();toast('تعذر المسح؛ أدخل الباركود يدوياً');return;}if(!stopped)setTimeout(tick,300);};tick();}
+async function proof(id){modal('رفع صورة إثبات',`<input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp"><div class="notice">تضغط الصورة تلقائياً لحجم صغير ضمن حدود Firestore المجانية.</div>${action('رفع الصورة','uploadProof',id,'primary')}`);}
+document.addEventListener('input',e=>{if(['price','fee'].includes(e.target.name))netPreview();if(e.target.id==='search'){search=e.target.value;const pos=e.target.selectionStart;render();$('search').focus();$('search').setSelectionRange(pos,pos);}});
+document.addEventListener('change',e=>{if(e.target.name==='statusFilter'){filter=e.target.value;render();}if(e.target.id==='archiveDate'){archiveDate=e.target.value;render();}if(e.target.id==='previewDriver'){preview=e.target.value;page='home';render();}if(['homeFrom','homeTo'].includes(e.target.name)){const nextFrom=e.target.name==='homeFrom'?e.target.value:homeFrom,nextTo=e.target.name==='homeTo'?e.target.value:homeTo;if(nextFrom&&nextTo&&nextFrom>nextTo){toast('تاريخ البداية بعد النهاية');e.target.value=e.target.name==='homeFrom'?homeFrom:homeTo;return;}homeFrom=nextFrom;homeTo=nextTo;render();}if(['reportFrom','reportTo'].includes(e.target.name)){if(e.target.name==='reportFrom')reportFrom=e.target.value;else reportTo=e.target.value;if(reportFrom&&reportTo&&reportFrom>reportTo){toast('تاريخ البداية بعد النهاية');return;}render();}if(['financeArchiveFrom','financeArchiveTo'].includes(e.target.name)){if(e.target.name==='financeArchiveFrom')financeArchiveFrom=e.target.value;else financeArchiveTo=e.target.value;if(financeArchiveFrom&&financeArchiveTo&&financeArchiveFrom>financeArchiveTo){toast('تاريخ البداية بعد النهاية');return;}render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+document.addEventListener('click',async e=>{const button=e.target.closest('[data-action]');if(!button||busy)return;e.preventDefault();const a=button.dataset.action,id=button.dataset.id;
+ try{
+ if(a==='sound'){if(alerts.state().wanted&&alerts.state().ready){alerts.mute();toast('تم كتم صوت الإشعارات');}else if(await alerts.enable({testSound:true}))toast('تم تفعيل الصوت — اسمع نغمة الاختبار، وستصلك أصوات الإشعارات والتطبيق مفتوح');else toast('تعذر تفعيل الصوت؛ تأكد من صوت الجهاز ثم اضغط تفعيل الصوت مجددًا');return;}if(a==='dismissAlert'){$('notificationBanner').hidden=true;page='notifications';return render();}if(a==='close')return close();if(a==='logout')return await signOut(auth);if(a==='page'){page=id;search='';filter=id==='orders'?'active':'';if(id==='archives'){archiveCategory='delivered';archiveDate='';}return render();}if(a==='archiveCategory'){archiveCategory=['cancelled','returns'].includes(id)?id:'delivered';filter='';return render();}if(a==='clearArchiveDate'){archiveDate='';return render();}if(a==='adminMode'){preview='';return render();}
+ if(a==='newOrder'){form('إنشاء شحنة','createOrder',orderForm());return netPreview();}
+ if(a==='editOrder'){form('تعديل الشحنة','editOrder',orderForm(findOrder(id)),{id});return netPreview();}
+ if(a==='details')return await details(id);if(a==='status')return statusForm(id);
+ if(a==='restore')return form('استعادة الطلب من الأرشيف','restore','<div class="notice">تسجل أي فروقات مالية كحركة جديدة؛ سجل الترحيل السابق لا يتغير.</div>'+textarea('reason','سبب الاستعادة','',true),{id});
+ if(a==='contact'){const o=findOrder(id),n=phone(o.phone),message=encodeURIComponent(`مرحبا ${o.customer}\n\nمعك بهاء الدين من Box It 🚚\n\nلديك طرد بقيمة ${(o.priceFils??Number(o.price||0)*1000)/1000} دينار من Maya Art.\n\nأرجو إرسال الموقع والانتباه للهاتف خلال الساعات القادمة.`);return modal('التواصل',`<div class="actions"><a class="button" href="tel:+${n}">اتصال</a><a class="button" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${message}">WhatsApp</a><a class="button" href="sms:+${n}?body=${message}">SMS</a></div>`);}
+ if(a==='assignOne'||a==='assignBulk'){const ids=a==='assignOne'?[id]:[...document.querySelectorAll('[name=bulk]:checked')].map(x=>x.value);if(!ids.length)throw Error('حدد طلباً واحداً على الأقل');if(!driverOptions().length)throw Error('أضف سائقاً نشطاً أولاً');return form('إسناد الشحنات','assign',select('driverUid','السائق',driverOptions()),{ids});}
+ if(a==='newDriver'||a==='editDriver')return driverForm(id);
+ if(a==='newReturn')return returnForm();if(a==='createReturnFromOrder')return returnForm(findOrder(id),id);
+ if(a==='assignReturn')return form('إسناد المرتجع','returnAction',select('driverUid','السائق',driverOptions()),{id,operation:'assign'});
+ if(a==='pickupReturn'||a==='completeReturn')return form('تأكيد حركة المرتجع','returnAction','<p>تأكيد تحديث حالة المرتجع؟</p>',{id,operation:a==='pickupReturn'?'pickup':'complete'});
+ if(a==='editReturn'){const r=data.returns.find(r=>r.id===id);return form('تعديل مالية المرتجع','returnAction',input('amount','المبلغ',(r.collectionFils??Number(r.price||0)*1000)/1000,'number')+input('fee','الأجرة',(r.feeFils??Number(r.deliveryFee||0)*1000)/1000,'number')+textarea('reason','سبب التعديل','',true),{id,operation:'edit'});}
+ if(a==='convertReturn'){form('تحويل المرتجع لشحنة جديدة','returnAction','<div class="notice">أدخل بيانات الشحنة الجديدة من البداية؛ لن ننسخ بيانات العميل أو المنطقة أو السعر أو الرسوم من المرتجع. ستُسجّل كشحنة مستقلة ببياناتها المالية العادية، مع الاحتفاظ بربطها بالمرتجع.</div>'+orderForm(),{id,operation:'convert'});return netPreview();}
+ if(a==='expense')return form('مصروف تشغيلي لـ Box It','expense',input('title','وصف المصروف')+input('amount','المبلغ','','number')+select('category','التصنيف',['وقود','صيانة','رواتب','إيجار','تشغيل','أخرى']));
+ if(a==='merchantExpense')return form('مشتريات على حساب المتجر','merchantExpense','<div class="notice">يسجّل هذا المبلغ خصماً من مستحقات Maya Art. لا تستخدمه لمصروفات Box It التشغيلية.</div>'+input('vendor','المحل / المورد')+input('title','ما الذي تم شراؤه؟')+input('amount','المبلغ المدفوع','','number')+textarea('notes','تفاصيل أو رقم الفاتورة','',false)+'<label><input name="confirmed" type="checkbox" required>أؤكد أن المبلغ دُفع فعلياً عن Maya Art</label>');
+ if(a==='settle')return settlementForm();
+ if(a==='ledger')return modal('سجل الحركات المالية والترحيل',ledgerHtml());
+ if(a==='post'){const totals=periodTotals();const count=data.orders.filter(o=>terminal(o)&&!isArchivedOrder(o)).length;return form('تأكيد ترحيل الفترة','post',`<div class="notice">تنتقل الطلبات المنتهية إلى الأرشيف بعد التأكيد فقط. تبقى الطلبات النشطة والمستحقات غير المدفوعة محفوظة. لا يتم تحويل أموال.</div><p>الطلبات المنتهية بانتظار الترحيل: <b>${count}</b></p><p>تحصيل الفترة: ${money(totals.collected)}</p><p>صافي التاجر للفترة: ${money(totals.merchant)}</p><p>المصروفات: ${money(totals.expense)}</p><div class="muted">هذه المعاينة حسب البيانات المعروضة؛ يجري التحقق من أحدث السجلات عند الحفظ.</div>`);}
+ if(a==='newComplaint')return form('شكوى مرتبطة بالشحنة','complaint',select('category','الفئة',['تأخير','تحصيل','سلوك مندوب','تلف','أخرى'])+textarea('description','الوصف','',true),{orderId:id});
+ if(a==='resolveComplaint')return form('معالجة الشكوى','resolveComplaint',select('status','الحالة',['قيد المعالجة','مغلقة'])+textarea('resolution','الحل / ملاحظات المعالجة','',true),{id});
+ if(a==='openNotification'){const n=data.notifications.find(n=>n.id===id);await mutate('readNotification',{id});if(n.entityType==='orders'&&data.orders.some(o=>o.id===n.entityId))return await details(n.entityId);page=n.entityType==='returns'?'returns':'finance';return render();}
+ if(a==='auditDetail'){const r=data.audit.find(r=>r.id===id);return modal('القيم السابقة والجديدة',`<h3>قبل</h3><pre dir="ltr">${esc(JSON.stringify(r.before,null,2))}</pre><h3>بعد</h3><pre dir="ltr">${esc(JSON.stringify(r.after,null,2))}</pre>`);}
+ if(a==='homeRangePreset'){const today=day(Date.now());if(id==='today'){homeFrom=today;homeTo=today;}else{homeMonth=today.slice(0,7);homeFrom=homeMonth+'-01';homeTo=today;}return render();}
+ if(a==='reportPreset'){const now=new Date(),ymd=d=>day(d.getTime());reportTo=ymd(now);reportFrom=id==='day'?reportTo:id==='week'?ymd(new Date(now.getTime()-6*86400000)):id==='month'?reportTo.slice(0,7)+'-01':'';if(id==='all')reportTo='';return render();}
+ if(a==='financeRangePreset'){const now=new Date(),ymd=d=>day(d.getTime());financeArchiveTo=ymd(now);financeArchiveFrom=id==='month'?financeArchiveTo.slice(0,7)+'-01':financeArchiveTo;return render();}if(a==='clearFinanceRange'){financeArchiveFrom='';financeArchiveTo='';return render();}
+ if(a==='export'||a==='exportReport')return exportCSV(a==='exportReport'?reportData().orders:scopedOrders());
+ if(a==='scan')return await scan();if(a==='proof')return await proof(id);
+ if(a==='uploadProof'){const file=$('proofFile').files[0];if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error('اختر صورة حتى 12 ميغابايت');button.disabled=true;const image=await compressPhoto(file);await mutate('attachProof',{id,image});close();return toast('تم حفظ الإثبات المضغوط');}
+ if(a==='viewProof'){const o=findOrder(id);const proof=await firestoreSdk.getDoc(firestoreSdk.doc(db,'proof_images',o.proofId));if(!proof.exists())throw Error('صورة الإثبات غير موجودة');modal('صورة الإثبات','<img id="proofImage" class="proof" alt="إثبات محاولة التسليم">');$('proofImage').src=proof.data().image;return;}
+ if(a==='migration'){const counts=(await call({action:'migrationPreview'})).data;return modal('تجهيز البيانات القديمة',`<div class="notice">العملية تضيف حقولاً محاسبية ولا تحذف السجلات. احتفظ بنسخة احتياطية قبل التشغيل. التحويلات القديمة ستبقى بانتظار مراجعة.</div><p>طلبات: ${counts.orders} · مرتجعات: ${counts.returns} · مصروفات: ${counts.expenses} · تحويلات: ${counts.transfers}</p>${action('تنزيل نسخة احتياطية JSON','backup')} ${counts.duplicates?.length?'<div class="error">يوجد باركود مكرر يحتاج معالجة قبل التجهيز: '+counts.duplicates.map(d=>esc(d.barcode)).join('، ')+'</div>':action('بدء التجهيز','runMigration','','primary')}`);}
+ if(a==='backup'){if(!admin())throw Error('النسخ الاحتياطي للإدارة فقط');button.disabled=true;const collections=['orders','drivers','transfers','expenses','returns','archives','accounting','audit_logs','accounting_history','complaints','notifications','financial_events','order_events','proof_images','settings','barcodes','operation_requests','settlement_references','merchant_accounts','merchant_postings'];const backup={project:'maya-art',exportedAt:new Date().toISOString(),collections:{}};for(const name of collections){toast('نسخ '+name);const snapshots=await firestoreSdk.getDocsFromServer(firestoreSdk.collection(db,name));backup.collections[name]=snapshots.docs.map(d=>({id:d.id,data:d.data()}));}const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='maya-art-backup-'+day(Date.now())+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);button.disabled=false;return toast('تم تنزيل النسخة الاحتياطية؛ احتفظ بها بمكان آمن.');}
+ if(a==='runMigration'){let r;do{r=await mutate('migrate');toast('تجهيز البيانات: '+r.converted+' سجل في الدفعة');}while(r.more);close();return toast('تم تجهيز البيانات. راجع التحويلات القديمة وأسناد السائقين قبل التشغيل.');}
+ if(a==='reviewTransfer')return form('مراجعة تحويل قديم','reviewLegacyTransfer','<div class="notice">لا تؤكد إلا تحويل مستحقات Maya Art المدفوع فعلياً. قيود عهدة السائق أو السجلات المكررة لا تعتبر دفعاً للمتجر.</div><label><input name="confirmed" type="checkbox">هذا تحويل فعلي للمتجر</label>'+textarea('reason','سبب الاعتماد أو الاستبعاد','',true)+'<h3>الطلبات المشمولة عند اعتماد التحويل</h3>'+[...data.orders.map(o=>({...o,key:'orders:'+o.id})),...data.returns.map(o=>({...o,key:'returns:'+o.id}))].filter(o=>finance(o).merchant>(o.settledFils||0)).map(o=>`<label><input name="orderKey" type="checkbox" value="${esc(o.key)}">${esc(o.customer)} — ${money(finance(o).merchant-(o.settledFils||0))}</label>`).join(''),{id});
+ }catch(err){toast(err.message||'تعذر تنفيذ الإجراء');button.disabled=false;}
+});
+
+async function compressPhoto(file){const bitmap=await createImageBitmap(file);try{const scale=Math.min(1,1000/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);for(const quality of [.75,.55,.35,.2]){const url=canvas.toDataURL('image/jpeg',quality);if(url.length<140000)return url;}throw Error('الصورة كبيرة بعد الضغط؛ قص الجزء المهم وحاول ثانية');}finally{bitmap.close();}}
+setInterval(()=>{if(profile&&page==='home'&&syncHomeMonth())render();},60_000);
+
+</script>
+
+</body></html>
